@@ -250,7 +250,7 @@ export default function TechnologyIndustryPage() {
         </div>
       </section>
 
-      <SelectedWork slugs={["zoo-printables-ai-seo-aeo-geo", "blum-media-group-nextjs-website", "enduir-cybersecurity-engineering"]} />
+      <SelectedWork slugs={["blum-media-group-nextjs-website", "bishopric-industries-shop-floor-kiosk", "enduir-cybersecurity-engineering"]} />
 
       <FaqSection faqs={faqs} headingId="technology-faq" />
 

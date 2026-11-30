@@ -511,7 +511,7 @@ export default function LaravelDevelopmentPage() {
         </div>
       </section>
 
-      <SelectedWork slugs={["whole30-laravel-shopify-slicktext-sms", "bishopric-industries-shop-floor-kiosk", "zoo-printables-ai-seo-aeo-geo"]} />
+      <SelectedWork slugs={["whole30-laravel-shopify-slicktext-sms", "bishopric-industries-shop-floor-kiosk", "rev-and-rinse-nextjs-sanity"]} />
 
       <FaqSection
         faqs={faqs.map((faq) => ({ question: faq.q, answer: faq.a }))}

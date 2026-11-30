@@ -486,7 +486,7 @@ export default function CustomWebDevelopmentPage() {
           </div>
         </section>
 
-        <SelectedWork slugs={["whole30-laravel-shopify-slicktext-sms", "zoo-printables-ai-seo-aeo-geo", "blum-media-group-nextjs-website"]} />
+        <SelectedWork slugs={["whole30-laravel-shopify-slicktext-sms", "bishopric-industries-shop-floor-kiosk", "blum-media-group-nextjs-website"]} />
 
         <FaqSection
           faqs={faqSchema.mainEntity.map((faq) => ({ question: faq.name, answer: faq.acceptedAnswer.text }))}
