@@ -50,7 +50,7 @@ const personSchema = {
     url: "https://blacklabdev.com",
   },
   url: "https://blacklabdev.com/about",
-  image: "https://blacklabdev.com/images/michael-beasley.webp",
+  image: "https://blacklabdev.com/images/michael-beasley-v2.webp",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Cincinnati",
@@ -314,7 +314,7 @@ export default function AboutPage() {
                 <span aria-hidden="true" className="absolute -bottom-4 -right-4 h-full w-full rounded-2xl bg-volt-500" />
                 <div className="relative aspect-square overflow-hidden rounded-2xl ring-4 ring-[#0f2138]">
                   <Image
-                    src="/images/michael-beasley.webp"
+                    src="/images/michael-beasley-v2.webp"
                     alt="Michael Beasley, senior web developer and founder of Black Lab Development, based in Cincinnati, Ohio"
                     fill
                     sizes="400px"

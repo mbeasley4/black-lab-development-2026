@@ -15,7 +15,7 @@ export default function FounderByline() {
         <div className="mx-auto max-w-2xl flex flex-col sm:flex-row items-center gap-5 rounded-xl border border-neutral-800 bg-surface/60 px-6 py-5 text-center sm:text-left">
           <div className="relative w-16 h-16 rounded-full overflow-hidden border border-neutral-800 shrink-0">
             <Image
-              src="/images/michael-beasley.webp"
+              src="/images/michael-beasley-v2.webp"
               alt="Michael Beasley — Founder, Black Lab Development"
               fill
               sizes="64px"
