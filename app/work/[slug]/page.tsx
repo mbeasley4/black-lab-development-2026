@@ -498,7 +498,7 @@ export default async function CaseStudyPage({
               </div>
               <Link
                 href="/work#portfolio"
-                className="inline-flex items-center gap-2 rounded-md bg-black px-5 py-2.5 text-sm font-semibold text-white hover:bg-neutral-900 transition-colors duration-200"
+                className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-2.5 text-sm font-semibold text-white hover:bg-neutral-900 transition-colors duration-200"
               >
                 All projects
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">

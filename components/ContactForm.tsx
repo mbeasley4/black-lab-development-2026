@@ -83,7 +83,7 @@ export default function ContactForm() {
             <button
                 type="submit"
                 disabled={loading || !token}
-                className="border border-neutral-800 text-white px-6 py-3 uppercase tracking-widest shadow-[0_0_10px_rgba(34,211,238,0.3)] hover:bg-neutral-200 hover:text-black hover:shadow-[0_0_20px_rgba(34,211,238,0.6)] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="rounded-full border border-neutral-800 text-white px-6 py-3 uppercase tracking-widest shadow-[0_0_10px_rgba(34,211,238,0.3)] hover:bg-neutral-200 hover:text-black hover:shadow-[0_0_20px_rgba(34,211,238,0.6)] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 {loading ? "Sending…" : "Send Message"}
             </button>

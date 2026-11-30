@@ -78,14 +78,14 @@ export default function PageClose({
           <div className="flex shrink-0 flex-col items-stretch gap-3 sm:flex-row sm:items-center md:flex-col md:items-stretch">
             <a
               href={primaryHref}
-              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-volt-500 px-9 py-5 text-base font-bold text-neutral-100 shadow-[0_12px_30px_-8px_rgba(168,181,34,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-volt-400 hover:shadow-[0_16px_40px_-8px_rgba(168,181,34,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-volt-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f2138]"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-volt-500 px-9 py-5 text-base font-bold text-neutral-100 shadow-[0_12px_30px_-8px_rgba(168,181,34,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-volt-400 hover:shadow-[0_16px_40px_-8px_rgba(168,181,34,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-volt-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f2138]"
             >
               {primaryLabel}
               <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
             </a>
             <a
               href={secondaryHref}
-              className="inline-flex items-center justify-center rounded-lg border border-[#ffffff]/30 bg-transparent px-9 py-5 text-base font-semibold text-[#ffffff] transition-colors duration-200 hover:border-volt-500 hover:text-volt-500"
+              className="inline-flex items-center justify-center rounded-full border border-[#ffffff]/30 bg-transparent px-9 py-5 text-base font-semibold text-[#ffffff] transition-colors duration-200 hover:border-volt-500 hover:text-volt-500"
             >
               {secondaryLabel}
             </a>

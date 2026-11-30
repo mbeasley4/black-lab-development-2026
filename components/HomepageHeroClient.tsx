@@ -235,9 +235,11 @@ const HomepageHeroClient = () => {
                   </motion.span>
                 </span>
                 <span className="block overflow-hidden pb-2">
-                  <motion.span className="block text-neutral-400" variants={maskLine(0.26)}>
-                    for Small Businesses<br />
-                    &amp; Agencies.
+                  <motion.span className="block" variants={maskLine(0.26)}>
+                    <span className="text-neutral-400">
+                      for Small Businesses<br />
+                      &amp; Agencies.
+                    </span>
                   </motion.span>
                 </span>
               </h1>
@@ -256,7 +258,7 @@ const HomepageHeroClient = () => {
               >
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center justify-center gap-2 rounded-md bg-volt-500 text-neutral-100 px-8 py-4 text-base font-bold transition-colors duration-200 hover:bg-volt-400"
+                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-volt-500 text-neutral-100 px-8 py-4 text-base font-bold transition-colors duration-200 hover:bg-volt-400"
                 >
                   <span className="relative">Schedule a Call</span>
                   <svg className="relative w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -265,7 +267,7 @@ const HomepageHeroClient = () => {
                 </Link>
                 <Link
                   href="/partners"
-                  className="inline-flex items-center justify-center rounded-md border-2 border-white/80 px-8 py-4 text-base font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-black"
+                  className="inline-flex items-center justify-center rounded-full border-2 border-white/80 px-8 py-4 text-base font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-black"
                 >
                   Agency? Partner With Me
                 </Link>
