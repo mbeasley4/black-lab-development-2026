@@ -15,7 +15,7 @@ const MEGAMENU_TOP = ANNOUNCEMENT_HEIGHT + HEADER_HEIGHT;
 // Top-level nav item: a soft pill instead of an underline. Hover tints it,
 // an open menu or the current section fills it and adds a hairline outline.
 const navPill = (state: "idle" | "open" | "active") =>
-    `relative inline-flex items-center gap-1.5 rounded-md px-3 py-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+    `relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
         state === "active"
             ? "bg-white/[0.09] text-white ring-1 ring-inset ring-white/10"
             : state === "open"
