@@ -148,7 +148,7 @@ export default function CaseStudiesPage() {
 
         <h1 className="text-[1.75rem] sm:text-4xl lg:text-[2.1rem] xl:text-[2.75rem] font-bold tracking-tight leading-[1.1] mb-6">
           <span className="block text-white">Web Design Portfolio.</span>
-          <span className="block text-neutral-400">Real Work. Real Outcomes.</span>
+          <span className="text-neutral-400">Real Work. Real Outcomes.</span>
         </h1>
 
         <p className="text-lg md:text-xl text-neutral-300 leading-relaxed mb-8">
@@ -158,13 +158,13 @@ export default function CaseStudiesPage() {
         <div className="flex flex-col sm:flex-row gap-4">
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-md bg-volt-500 text-neutral-100 whitespace-nowrap px-8 lg:px-5 xl:px-8 py-3.5 text-sm font-semibold hover:bg-volt-400 transition-colors duration-200 shadow-lg"
+            className="inline-flex items-center justify-center rounded-full bg-volt-500 text-neutral-100 whitespace-nowrap px-8 lg:px-5 xl:px-8 py-3.5 text-sm font-semibold hover:bg-volt-400 transition-colors duration-200 shadow-lg"
           >
             Schedule a Call
           </Link>
           <a
             href="#portfolio"
-            className="inline-flex items-center justify-center rounded-md border border-neutral-700 whitespace-nowrap px-8 lg:px-5 xl:px-8 py-3.5 text-sm font-semibold text-neutral-300 hover:border-neutral-500 hover:text-white transition-all duration-200"
+            className="inline-flex items-center justify-center rounded-full border border-neutral-700 whitespace-nowrap px-8 lg:px-5 xl:px-8 py-3.5 text-sm font-semibold text-neutral-300 hover:border-neutral-500 hover:text-white transition-all duration-200"
           >
             Browse the Work
           </a>
@@ -313,7 +313,7 @@ export default function CaseStudiesPage() {
                   <p className="text-[11px] text-neutral-500 leading-relaxed mb-6">Health &amp; Wellness · eCommerce · High-Traffic Content</p>
                   <Link
                     href="/contact"
-                    className="flex items-center justify-center gap-2 rounded-md bg-volt-500 text-neutral-100 px-6 py-3 text-sm font-semibold hover:bg-volt-400 transition-colors duration-200 shadow-lg hover:shadow-slate-900/40"
+                    className="flex items-center justify-center gap-2 rounded-full bg-volt-500 text-neutral-100 px-6 py-3 text-sm font-semibold hover:bg-volt-400 transition-colors duration-200 shadow-lg hover:shadow-slate-900/40"
                   >
                     Discuss Your Project
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

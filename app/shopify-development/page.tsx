@@ -219,13 +219,13 @@ export default function ShopifyDevelopmentPage() {
         <div className="mx-auto max-w-375 px-6 sm:px-10 md:px-14 lg:px-20 py-8 flex flex-wrap gap-4">
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-md bg-volt-500 text-neutral-100 px-7 py-3.5 text-sm font-semibold hover:bg-volt-400 transition-colors duration-200 shadow-lg"
+            className="inline-flex items-center justify-center rounded-full bg-volt-500 text-neutral-100 px-7 py-3.5 text-sm font-semibold hover:bg-volt-400 transition-colors duration-200 shadow-lg"
           >
             Start a Project →
           </Link>
           <Link
             href="/work"
-            className="inline-flex items-center justify-center rounded-md border-2 border-neutral-800 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 hover:border-neutral-500 transition-all duration-200"
+            className="inline-flex items-center justify-center rounded-full border-2 border-neutral-800 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 hover:border-neutral-500 transition-all duration-200"
           >
             View My Work →
           </Link>
@@ -532,31 +532,31 @@ export default function ShopifyDevelopmentPage() {
           <div className="flex flex-wrap gap-4">
             <Link
               href="/services"
-              className="rounded-lg border border-neutral-800 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white hover:border-neutral-500 hover:bg-white/15 transition-all duration-200"
+              className="rounded-full border border-neutral-800 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white hover:border-neutral-500 hover:bg-white/15 transition-all duration-200"
             >
               All Services →
             </Link>
             <Link
               href="/services/custom-web-development"
-              className="rounded-lg border border-neutral-800 bg-neutral-950 px-6 py-3 text-sm font-semibold text-neutral-300 hover:border-neutral-600 hover:text-white transition-all duration-200"
+              className="rounded-full border border-neutral-800 bg-neutral-950 px-6 py-3 text-sm font-semibold text-neutral-300 hover:border-neutral-600 hover:text-white transition-all duration-200"
             >
               Custom Web Development →
             </Link>
             <Link
               href="/wordpress-development"
-              className="rounded-lg border border-neutral-800 bg-neutral-950 px-6 py-3 text-sm font-semibold text-neutral-300 hover:border-neutral-600 hover:text-white transition-all duration-200"
+              className="rounded-full border border-neutral-800 bg-neutral-950 px-6 py-3 text-sm font-semibold text-neutral-300 hover:border-neutral-600 hover:text-white transition-all duration-200"
             >
               WordPress Development →
             </Link>
             <Link
               href="/drupal-development"
-              className="rounded-lg border border-neutral-800 bg-neutral-950 px-6 py-3 text-sm font-semibold text-neutral-300 hover:border-neutral-600 hover:text-white transition-all duration-200"
+              className="rounded-full border border-neutral-800 bg-neutral-950 px-6 py-3 text-sm font-semibold text-neutral-300 hover:border-neutral-600 hover:text-white transition-all duration-200"
             >
               Drupal Development →
             </Link>
             <Link
               href="/laravel-development"
-              className="rounded-lg border border-neutral-800 bg-neutral-950 px-6 py-3 text-sm font-semibold text-neutral-300 hover:border-neutral-600 hover:text-white transition-all duration-200"
+              className="rounded-full border border-neutral-800 bg-neutral-950 px-6 py-3 text-sm font-semibold text-neutral-300 hover:border-neutral-600 hover:text-white transition-all duration-200"
             >
               Laravel Development →
             </Link>

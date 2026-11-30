@@ -23,7 +23,7 @@ export default function NotFound() {
 
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] mb-5 md:mb-6">
               <span className="block text-white">This page went</span>
-              <span className="block text-neutral-500">
+              <span className="text-neutral-500">
                 off-leash.
               </span>
             </h2>
@@ -46,14 +46,14 @@ export default function NotFound() {
             <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center mb-12">
               <a
                 href="/"
-                className="inline-flex items-center justify-center rounded-md bg-volt-500 text-neutral-100 px-7 py-3.5 md:px-9 md:py-4 text-sm md:text-base font-semibold hover:bg-volt-400 transition-colors duration-200 shadow-lg"
+                className="inline-flex items-center justify-center rounded-full bg-volt-500 text-neutral-100 px-7 py-3.5 md:px-9 md:py-4 text-sm md:text-base font-semibold hover:bg-volt-400 transition-colors duration-200 shadow-lg"
               >
                 Back to Home
               </a>
 
               <a
                 href="/work"
-                className="inline-flex items-center justify-center rounded-md border-2 border-neutral-800 px-7 py-3.5 md:px-9 md:py-4 text-sm md:text-base font-semibold text-white hover:bg-white/10 hover:border-neutral-500 transition-all duration-200"
+                className="inline-flex items-center justify-center rounded-full border-2 border-neutral-800 px-7 py-3.5 md:px-9 md:py-4 text-sm md:text-base font-semibold text-white hover:bg-white/10 hover:border-neutral-500 transition-all duration-200"
               >
                 View My Work
               </a>

@@ -445,23 +445,60 @@ article.prose {
    sections... */
 :where(h1, h2) :is(.text-neutral-400, .text-neutral-500) {
   color: var(--color-neutral-200);
-  text-decoration-line: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 0.14em;
-  text-underline-offset: 0.12em;
-  text-decoration-skip-ink: none;
 }
-/* Inline phrases become inline-block so a leading space at a line wrap
-   doesn't leave a stray underline stub on the previous line. */
-:where(h1, h2) :is(.text-neutral-400, .text-neutral-500):not(.block) {
-  display: inline-block;
+/* Marker underline: a hand-drawn lime brush stroke painted behind the
+   bottom of the phrase. It is a background with box-decoration-break: clone,
+   so a phrase that wraps gets its own stroke under every line.
+   It draws left to right as the heading scrolls into view (see .marker-js
+   below). Without JS the stroke simply shows. */
+:where(h1, h2) :is(.text-neutral-400, .text-neutral-500, .text-neutral-600) {
+  --marker: none;
+  background-image: var(--marker);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 100% var(--marker-h);
+  --marker-h: 0.26em;
+  padding: 0 0.1em 0.1em;
+  margin: 0 -0.1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+:where(h1, h2) :is(.text-neutral-400, .text-neutral-500) {
+  --marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath fill='%23a8b522' fill-opacity='.85' d='M6 21c38-6 92-9 150-10 70-1 150 0 236 3 4 0 6 3 5 6-1 4-4 5-8 5-86-3-164-3-232-2-56 1-108 4-146 8-5 1-9-2-10-6 0-2 2-4 5-4z'/%3E%3Cpath fill='%23a8b522' fill-opacity='.55' d='M14 29c46-5 110-7 180-7 66 0 128 1 190 4 3 0 5 2 5 4s-2 4-5 4c-62-3-124-4-190-4-68 0-130 2-178 7-4 0-7-1-7-4 0-2 2-4 5-4z'/%3E%3C/svg%3E");
+}
+/* <html> is rendered with .marker-js (layout.tsx), so strokes start hidden
+   from first paint with no flash; MarkerUnderline.tsx then adds .marker-in as
+   each heading comes into view. A <noscript> style shows them without JS. */
+.marker-js :where(h1, h2) :is(.text-neutral-400, .text-neutral-500, .text-neutral-600) {
+  background-size: 0% var(--marker-h);
+  transition: background-size 1.3s cubic-bezier(0.45, 0, 0.2, 1) 0.25s;
+}
+/* Hero headings slide in on load, so their stroke waits for the words to land */
+.marker-js h1 :is(.text-neutral-400, .text-neutral-500, .text-neutral-600) {
+  transition-delay: 1.8s;
+}
+.marker-js :where(h1, h2) .marker-in {
+  background-size: 100% var(--marker-h);
+}
+@media (prefers-reduced-motion: reduce) {
+  .marker-js :where(h1, h2) :is(.text-neutral-400, .text-neutral-500, .text-neutral-600) {
+    background-size: 100% var(--marker-h);
+    transition: none;
+  }
+}
+/* Phrases are inline so one that wraps gets a stroke under each line. Put a
+   phrase on its own line with a <br> or a preceding block, not .block. */
+:where(h1, h2) :is(.text-neutral-400, .text-neutral-500, .text-neutral-600) {
+  display: inline;
 }
 
 /* ...and turns lime on the navy bands */
 :is(.bg-neutral-100, .bg-white, .band-navy) :where(h1, h2) :is(.text-neutral-400, .text-neutral-500),
 :is(.bg-neutral-100, .bg-white, .band-navy) .eyebrow {
   color: #a8b522;
-  text-decoration-line: none;
+}
+:is(.bg-neutral-100, .bg-white, .band-navy) :where(h1, h2) :is(.text-neutral-400, .text-neutral-500) {
+  --marker: none;
 }
 :is(.bg-neutral-100, .bg-white, .band-navy) .eyebrow::before {
   background: #a8b522;
@@ -473,7 +510,9 @@ article.prose {
 }
 .band-light :where(h1, h2) :is(.text-neutral-400, .text-neutral-500, .text-neutral-600) {
   color: var(--color-neutral-900);
-  text-decoration-line: underline;
+}
+.band-light :where(h1, h2) :is(.text-neutral-400, .text-neutral-500, .text-neutral-600) {
+  --marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath fill='%23a8b522' fill-opacity='.85' d='M6 21c38-6 92-9 150-10 70-1 150 0 236 3 4 0 6 3 5 6-1 4-4 5-8 5-86-3-164-3-232-2-56 1-108 4-146 8-5 1-9-2-10-6 0-2 2-4 5-4z'/%3E%3Cpath fill='%23a8b522' fill-opacity='.55' d='M14 29c46-5 110-7 180-7 66 0 128 1 190 4 3 0 5 2 5 4s-2 4-5 4c-62-3-124-4-190-4-68 0-130 2-178 7-4 0-7-1-7-4 0-2 2-4 5-4z'/%3E%3C/svg%3E");
 }
 
 /* =========================================================

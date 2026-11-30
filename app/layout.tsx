@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import NavigationProgress from "@/components/NavigationProgress";
 import CookieConsent from "@/components/CookieConsent";
 import RouteChangeTracker from "@/components/RouteChangeTracker";
+import MarkerUnderline from "@/components/MarkerUnderline";
 import {
   ConsentModeBootstrap,
   GoogleTagManager,
@@ -62,8 +63,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className="marker-js">
       <head>
+        {/* marker-js hides heading marker strokes from first paint so they can
+            draw on when scrolled into view (see MarkerUnderline.tsx). Without
+            JS nothing would reveal them, so show them outright. */}
+        <noscript>
+          <style>{`.marker-js :is(h1, h2) :is(.text-neutral-400, .text-neutral-500, .text-neutral-600) { background-size: 100% var(--marker-h) !important; }`}</style>
+        </noscript>
         {/* Consent Mode v2 defaults must be inline before GTM loads. */}
         <ConsentModeBootstrap />
         <JsonLd data={localBusinessSchema} />
@@ -78,6 +85,7 @@ export default function RootLayout({
           <main className="pt-11">{children}</main>
           <Footer />
           <RouteChangeTracker />
+          <MarkerUnderline />
           <CookieConsent />
           <Analytics />
           <SpeedInsights />
