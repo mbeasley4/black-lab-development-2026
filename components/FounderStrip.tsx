@@ -19,7 +19,7 @@ export default function FounderStrip() {
           <div className="flex justify-center lg:justify-start">
             <div className="relative w-56 h-56 lg:w-64 lg:h-64 rounded-2xl overflow-hidden border-2 border-neutral-800">
               <Image
-                src="/images/michael-beasley.webp"
+                src="/images/michael-beasley-v2.webp"
                 alt="Michael Beasley — Founder, Black Lab Development"
                 fill
                 sizes="(min-width: 1024px) 256px, 224px"

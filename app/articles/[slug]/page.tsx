@@ -311,7 +311,7 @@ export default async function ArticlePage({
                     <div className="flex items-start gap-6">
                         <div className="shrink-0 w-14 h-14 rounded-full overflow-hidden border border-neutral-700">
                             <img
-                                src="/images/michael-beasley-sm.webp"
+                                src="/images/michael-beasley-sm-v2.webp"
                                 alt="Michael Beasley"
                                 className="w-full h-full object-cover object-top"
                                 width={56}
