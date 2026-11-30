@@ -216,7 +216,7 @@ export default function WorkShowcase({ projects }: { projects: Project[] }) {
         </div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {rest.map((project) => (
           <CompactCard key={project.name} project={project} linked={isLinked(project)} />
         ))}
