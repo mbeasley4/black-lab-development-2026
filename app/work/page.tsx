@@ -38,7 +38,7 @@ const faqs = [
   {
     question: "What platforms does Black Lab Development build websites on?",
     answer:
-      "Mostly custom WordPress, plus custom Next.js, Laravel, Shopify and Drupal, and SEO overhauls on hosted platforms like Squarespace. WordPress builds use custom block themes and native Gutenberg blocks, like the Global Environmental Products catalog and the National Management Association platform. Next.js builds are often paired with Sanity CMS, like Rev & Rinse and Zoo Printables AI. Laravel powers custom applications like the Whole30 SMS platform, which connects Shopify orders to SlickText. Shopify work uses custom Liquid themes, like The Shortening Shuttle storefront.",
+      "Mostly custom WordPress, plus custom Next.js, Laravel, Shopify and Drupal, and SEO overhauls on hosted platforms like Squarespace. WordPress builds use custom block themes and native Gutenberg blocks, like the Global Environmental Products catalog and the National Management Association platform. Next.js builds are often paired with Sanity CMS, like Rev & Rinse Auto Detailing. Laravel powers custom applications like the Whole30 SMS platform, which connects Shopify orders to SlickText. Shopify work uses custom Liquid themes, like The Shortening Shuttle storefront.",
   },
   {
     question: "Do you use page builders like Elementor or Divi?",

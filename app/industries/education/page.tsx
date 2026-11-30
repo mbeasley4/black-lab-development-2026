@@ -216,7 +216,7 @@ export default function EducationIndustryPage() {
         </div>
       </section>
 
-      <SelectedWork slugs={["buzzworthy-seven-hills-news-site", "zoo-printables-ai-seo-aeo-geo", "national-management-association-wordpress-platform"]} />
+      <SelectedWork slugs={["buzzworthy-seven-hills-news-site", "millennosphere-wordpress-editorial-theme", "national-management-association-wordpress-platform"]} />
 
       <FaqSection faqs={faqs} headingId="education-faq" />
 
