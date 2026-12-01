@@ -217,7 +217,7 @@ export default function ProfessionalServicesIndustryPage() {
             </div>
             <Link
               href="/services/small-business-website-design"
-              className="shrink-0 inline-flex items-center gap-2 rounded-full bg-volt-500 text-neutral-100 px-6 py-3 text-sm font-bold hover:brightness-110 transition-all duration-200"
+              className="btn btn-primary shrink-0"
             >
               View Service Page
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -527,23 +527,19 @@ export default function Header() {
                             <Link
                                 href="/contact"
                                 onClick={closeDrawer}
-                                className="relative z-10 mt-4 block text-center py-2.5 px-6 tracking-wide text-[13px] font-bold
-                                    text-neutral-100 bg-volt-500 rounded-full
-                                    hover:bg-volt-400
-                                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70
-                                    transition-all duration-300"
+                                className="btn btn-primary relative z-10 mt-4 w-full"
                             >
-                                Let&apos;s work together
+                                Let&apos;s Talk
                             </Link>
                         </div>
                     </nav>
                 </div>
             )}
 
-            {/* Dim the page behind an open mega menu */}
+            {/* Dim the page behind an open mega menu (explicit near-black: the theme maps the black token to white) */}
             <div
                 aria-hidden="true"
-                className={`fixed inset-0 z-40 hidden bg-black/50 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:block ${
+                className={`fixed inset-0 z-40 hidden bg-[#070f1c]/55 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:block ${
                     openMega ? "opacity-100" : "pointer-events-none opacity-0"
                 }`}
                 onMouseEnter={() => setOpenMega(null)}
@@ -765,14 +761,9 @@ export default function Header() {
                         {/* CTA */}
                         <Link
                             href="/contact"
-                            className={`ml-3 px-3.5 py-1.5 tracking-[0.02em] text-[12px] font-bold rounded-full transition-all duration-300
-                                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70
-                                ${isActive("/contact")
-                                    ? "bg-volt-500 text-neutral-100"
-                                    : "bg-volt-500 text-neutral-100 hover:bg-volt-400"
-                                }`}
+                            className="btn btn-primary btn-sm ml-3"
                         >
-                            Schedule a call
+                            Let&apos;s Talk
                         </Link>
                     </nav>
 
@@ -849,9 +840,9 @@ function MegaPanel({
                     <Link
                         href="/contact"
                         onClick={onNavigate}
-                        className="rounded-full bg-volt-500 px-3 py-1 text-[12px] font-bold text-neutral-100 hover:bg-volt-400 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                        className="btn btn-primary btn-sm"
                     >
-                        Schedule a call
+                        Let&apos;s Talk
                     </Link>
                 </div>
             </div>

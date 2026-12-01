@@ -344,13 +344,13 @@ export default function WhiteLabelWebDevelopmentPage() {
         <div className="mx-auto max-w-375 px-6 sm:px-10 md:px-14 lg:px-20">
           <h2 className="text-2xl font-bold text-white mb-8">Related</h2>
           <div className="flex flex-wrap gap-4">
-            <Link href="/partners" className="rounded-full border border-neutral-800 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white hover:border-neutral-500 hover:bg-white/20 transition-all duration-200">
+            <Link href="/partners" className="btn btn-secondary">
               Agency &amp; Partner Services →
             </Link>
-            <Link href="/partners/seo-fulfillment" className="rounded-full border border-neutral-700 bg-neutral-900 px-6 py-3 text-sm font-semibold text-neutral-300 hover:border-neutral-600 hover:text-white transition-all duration-200">
+            <Link href="/partners/seo-fulfillment" className="btn btn-secondary">
               Technical SEO Fulfillment →
             </Link>
-            <Link href="/services/custom-web-development" className="rounded-full border border-neutral-700 bg-neutral-900 px-6 py-3 text-sm font-semibold text-neutral-300 hover:border-neutral-600 hover:text-white transition-all duration-200">
+            <Link href="/services/custom-web-development" className="btn btn-secondary">
               Custom Web Development →
             </Link>
           </div>

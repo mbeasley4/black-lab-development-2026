@@ -46,14 +46,14 @@ export default function NotFound() {
             <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center mb-12">
               <a
                 href="/"
-                className="inline-flex items-center justify-center rounded-full bg-volt-500 text-neutral-100 px-7 py-3.5 md:px-9 md:py-4 text-sm md:text-base font-semibold hover:bg-volt-400 transition-colors duration-200 shadow-lg"
+                className="btn btn-primary"
               >
                 Back to Home
               </a>
 
               <a
                 href="/work"
-                className="inline-flex items-center justify-center rounded-full border-2 border-neutral-800 px-7 py-3.5 md:px-9 md:py-4 text-sm md:text-base font-semibold text-white hover:bg-white/10 hover:border-neutral-500 transition-all duration-200"
+                className="btn btn-secondary"
               >
                 View My Work
               </a>
