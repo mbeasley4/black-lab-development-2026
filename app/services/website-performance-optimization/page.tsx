@@ -193,13 +193,13 @@ export default function WebsitePerformanceOptimizationPage() {
           <div className="mx-auto max-w-375 px-6 sm:px-10 md:px-14 lg:px-20 py-8 flex flex-wrap gap-4">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full bg-volt-500 text-neutral-100 px-7 py-3.5 text-sm font-semibold hover:bg-volt-400 transition-colors duration-200 shadow-lg"
+              className="btn btn-primary"
             >
               Get a Performance Audit →
             </Link>
             <Link
               href="/work"
-              className="inline-flex items-center justify-center rounded-full border-2 border-neutral-800 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 hover:border-neutral-500 transition-all duration-200"
+              className="btn btn-secondary"
             >
               View Results →
             </Link>
@@ -357,19 +357,19 @@ export default function WebsitePerformanceOptimizationPage() {
             <div className="flex flex-wrap gap-4">
               <Link
                 href="/services/conversion-optimization"
-                className="rounded-full border border-neutral-800 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white hover:border-neutral-500 hover:bg-white/20 transition-all duration-200"
+                className="btn btn-secondary"
               >
                 Conversion Optimization →
               </Link>
               <Link
                 href="/services/small-business-website-design"
-                className="rounded-full border border-neutral-700 bg-neutral-900 px-6 py-3 text-sm font-semibold text-neutral-300 hover:border-neutral-600 hover:text-white transition-all duration-200"
+                className="btn btn-secondary"
               >
                 Small Business Website Design →
               </Link>
               <Link
                 href="/services/custom-web-development"
-                className="rounded-full border border-neutral-700 bg-neutral-900 px-6 py-3 text-sm font-semibold text-neutral-300 hover:border-neutral-600 hover:text-white transition-all duration-200"
+                className="btn btn-secondary"
               >
                 Custom Web Development →
               </Link>

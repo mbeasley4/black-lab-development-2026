@@ -189,13 +189,13 @@ export default function CincinnatiWebDeveloperPage() {
           <div className="mx-auto max-w-375 px-6 sm:px-10 md:px-14 lg:px-20 py-8 flex flex-wrap gap-4">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full bg-volt-500 text-neutral-100 px-7 py-3.5 text-sm font-semibold hover:bg-volt-400 transition-colors duration-200 shadow-lg"
+              className="btn btn-primary"
             >
               Start a Conversation →
             </Link>
             <Link
               href="/work"
-              className="inline-flex items-center justify-center rounded-full border-2 border-neutral-800 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 hover:border-neutral-500 transition-all duration-200"
+              className="btn btn-secondary"
             >
               View Cincinnati Work →
             </Link>
@@ -353,7 +353,7 @@ export default function CincinnatiWebDeveloperPage() {
             <div className="mt-10 text-center">
               <Link
                 href="/work"
-                className="inline-flex items-center justify-center rounded-full border-2 border-neutral-800 bg-white/[0.04] px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-all duration-300 hover:border-neutral-500 hover:bg-white/15 hover:text-white"
+                className="btn btn-secondary"
               >
                 See All My Work →
               </Link>

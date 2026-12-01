@@ -141,7 +141,7 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={() => decide(DEFAULT_PREFERENCES)}
-              className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-2.5 text-sm font-semibold uppercase tracking-wide text-neutral-200 transition-all duration-200 hover:border-white/35 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.98]"
+              className="btn btn-secondary active:scale-[0.98]"
             >
               Reject All
             </button>
@@ -149,7 +149,7 @@ export default function CookieConsent() {
               ref={acceptButtonRef}
               type="button"
               onClick={() => decide(ALL_GRANTED)}
-              className="inline-flex items-center justify-center rounded-full bg-volt-500 px-6 py-2.5 text-sm font-bold uppercase tracking-wide text-neutral-100 transition-all duration-200 hover:brightness-110 hover:shadow-lg hover:shadow-slate-900/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.98]"
+              className="btn btn-primary active:scale-[0.98]"
             >
               Accept All
             </button>
@@ -212,14 +212,14 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={() => decide(DEFAULT_PREFERENCES)}
-              className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-2.5 text-sm font-semibold uppercase tracking-wide text-neutral-200 transition-all duration-200 hover:border-white/35 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.98]"
+              className="btn btn-secondary active:scale-[0.98]"
             >
               Reject All
             </button>
             <button
               type="button"
               onClick={() => decide(draft)}
-              className="inline-flex items-center justify-center rounded-full bg-volt-500 px-6 py-2.5 text-sm font-bold uppercase tracking-wide text-neutral-100 transition-all duration-200 hover:brightness-110 hover:shadow-lg hover:shadow-slate-900/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.98]"
+              className="btn btn-primary active:scale-[0.98]"
             >
               Save Preferences
             </button>

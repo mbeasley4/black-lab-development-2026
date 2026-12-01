@@ -161,13 +161,13 @@ export default function WordPressDevelopmentPage() {
         <div className="mx-auto max-w-375 px-6 sm:px-10 md:px-14 lg:px-20 py-8 flex flex-wrap gap-4">
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-full bg-volt-500 text-neutral-100 px-7 py-3.5 text-sm font-semibold hover:bg-volt-400 transition-colors duration-200 shadow-lg"
+            className="btn btn-primary"
           >
             Start a Project →
           </Link>
           <Link
             href="/work"
-            className="inline-flex items-center justify-center rounded-full border-2 border-neutral-800 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 hover:border-neutral-500 transition-all duration-200"
+            className="btn btn-secondary"
           >
             View My Work →
           </Link>
@@ -423,7 +423,7 @@ export default function WordPressDevelopmentPage() {
           <div className="mt-10 text-center">
             <Link
               href="/work"
-              className="inline-flex items-center justify-center rounded-full border-2 border-neutral-800 bg-white/[0.04] px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-all duration-300 hover:border-neutral-500 hover:bg-white/15 hover:text-white hover:shadow-lg hover:shadow-slate-900/40"
+              className="btn btn-secondary"
             >
               View Full Portfolio
               <svg className="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -448,31 +448,31 @@ export default function WordPressDevelopmentPage() {
           <div className="flex flex-wrap gap-4">
             <Link
               href="/services"
-              className="rounded-full border border-neutral-800 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white hover:border-neutral-500 hover:bg-white/15 transition-all duration-200"
+              className="btn btn-secondary"
             >
               All Services →
             </Link>
             <Link
               href="/services/small-business-website-design"
-              className="rounded-full border border-neutral-800 bg-neutral-950 px-6 py-3 text-sm font-semibold text-neutral-300 hover:border-neutral-600 hover:text-white transition-all duration-200"
+              className="btn btn-secondary"
             >
               Small Business Website Design →
             </Link>
             <Link
               href="/services/website-performance-optimization"
-              className="rounded-full border border-neutral-800 bg-neutral-950 px-6 py-3 text-sm font-semibold text-neutral-300 hover:border-neutral-600 hover:text-white transition-all duration-200"
+              className="btn btn-secondary"
             >
               Website Performance →
             </Link>
             <Link
               href="/drupal-development"
-              className="rounded-full border border-neutral-800 bg-neutral-950 px-6 py-3 text-sm font-semibold text-neutral-300 hover:border-neutral-600 hover:text-white transition-all duration-200"
+              className="btn btn-secondary"
             >
               Drupal Development →
             </Link>
             <Link
               href="/shopify-development"
-              className="rounded-full border border-neutral-800 bg-neutral-950 px-6 py-3 text-sm font-semibold text-neutral-300 hover:border-neutral-600 hover:text-white transition-all duration-200"
+              className="btn btn-secondary"
             >
               Shopify Development →
             </Link>

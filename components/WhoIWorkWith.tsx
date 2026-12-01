@@ -102,7 +102,7 @@ export default function WhoIWorkWith() {
                                 <div className="mt-auto flex flex-col gap-5">
                                     <Link
                                         href={a.href}
-                                        className="group inline-flex w-fit items-center gap-2 rounded-full bg-volt-500 px-5 py-3 text-sm font-bold text-neutral-100 hover:bg-volt-400 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                                        className="btn btn-primary group w-fit"
                                     >
                                         {a.cta}
                                         <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
