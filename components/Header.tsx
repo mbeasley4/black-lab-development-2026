@@ -12,15 +12,24 @@ const ANNOUNCEMENT_HEIGHT = 36; // px
 const HEADER_HEIGHT = 80; // px — room above and below the logo
 const MEGAMENU_TOP = ANNOUNCEMENT_HEIGHT + HEADER_HEIGHT;
 
-// Top-level nav item: a soft pill instead of an underline. Hover tints it,
-// an open menu or the current section fills it and adds a hairline outline.
+// Top-level nav item: a pill. Hover and an open menu fade in a soft tint;
+// the current section gets a thin navy outline instead of a fill.
 const navPill = (state: "idle" | "open" | "active") =>
-    `relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+    `relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-[background-color,box-shadow,color] duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
         state === "active"
-            ? "bg-white/[0.09] text-white ring-1 ring-inset ring-white/10"
+            ? "text-white ring-1 ring-inset ring-white/70"
             : state === "open"
                 ? "bg-white/[0.06] text-white"
                 : "text-neutral-400 hover:bg-white/[0.05] hover:text-white"
+    }`;
+
+// Mega menu panel: unrolls down from under the header (clip-path reveal) while
+// drifting down a few pixels and fading in. Closing is a little quicker.
+const megaPanelClass = (open: boolean) =>
+    `fixed inset-x-0 transition-[opacity,visibility,translate,clip-path] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        open
+            ? "visible opacity-100 translate-y-0 [clip-path:inset(0_0_0_0)] duration-500"
+            : "invisible opacity-0 -translate-y-2 [clip-path:inset(0_0_100%_0)] pointer-events-none duration-300"
     }`;
 
 // Announcement bar copy: edit here.
@@ -534,7 +543,7 @@ export default function Header() {
             {/* Dim the page behind an open mega menu */}
             <div
                 aria-hidden="true"
-                className={`fixed inset-0 z-40 hidden bg-black/50 transition-opacity duration-200 motion-reduce:transition-none lg:block ${
+                className={`fixed inset-0 z-40 hidden bg-black/50 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:block ${
                     openMega ? "opacity-100" : "pointer-events-none opacity-0"
                 }`}
                 onMouseEnter={() => setOpenMega(null)}
@@ -644,8 +653,7 @@ export default function Header() {
                                 onMouseEnter={() => handleMegaEnter("services")}
                                 onMouseLeave={handleMegaLeave}
                                 style={{ top: megaTop }}
-                                className={`fixed inset-x-0 transition-[opacity,visibility] duration-200 ease-out motion-reduce:transition-none
-                                    ${openMega === "services" ? "visible opacity-100" : "invisible opacity-0 pointer-events-none"}`}
+                                className={megaPanelClass(openMega === "services")}
                             >
                                 <MegaPanel
                                     eyebrow="What I Build"
@@ -708,8 +716,7 @@ export default function Header() {
                                 onMouseEnter={() => handleMegaEnter("industries")}
                                 onMouseLeave={handleMegaLeave}
                                 style={{ top: megaTop }}
-                                className={`fixed inset-x-0 transition-[opacity,visibility] duration-200 ease-out motion-reduce:transition-none
-                                    ${openMega === "industries" ? "visible opacity-100" : "invisible opacity-0 pointer-events-none"}`}
+                                className={megaPanelClass(openMega === "industries")}
                             >
                                 <MegaPanel
                                     eyebrow="Who It&apos;s For"
