@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import { inter, spaceGrotesk } from "./fonts";
 import Header from "@/components/Header";
@@ -7,6 +8,7 @@ import NavigationProgress from "@/components/NavigationProgress";
 import CookieConsent from "@/components/CookieConsent";
 import RouteChangeTracker from "@/components/RouteChangeTracker";
 import MarkerUnderline from "@/components/MarkerUnderline";
+import SmoothScroll from "@/components/SmoothScroll";
 import {
   ConsentModeBootstrap,
   GoogleTagManager,
@@ -86,6 +88,7 @@ export default function RootLayout({
           <Footer />
           <RouteChangeTracker />
           <MarkerUnderline />
+          <SmoothScroll />
           <CookieConsent />
           <Analytics />
           <SpeedInsights />

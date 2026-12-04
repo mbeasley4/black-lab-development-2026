@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { PortableTextComponents } from "next-sanity";
 import OrganizationalVisibilityDiagram from "./OrganizationalVisibilityDiagram";
 
@@ -69,9 +70,54 @@ function PortableTextDiagram({ value }: { value: { diagram?: string; alt?: strin
     return null;
 }
 
+const SITE_HOSTS = new Set(["blacklabdev.com", "www.blacklabdev.com"]);
+
+/**
+ * Links to this site stay in the same tab and use client-side navigation.
+ * Links to any other domain open in a new tab.
+ */
+function PortableTextLink({ value, children }: { value?: { href?: string }; children: React.ReactNode }) {
+    const href = value?.href ?? "";
+
+    let internalPath: string | null = null;
+    let external = false;
+    if (href.startsWith("/") && !href.startsWith("//")) {
+        internalPath = href;
+    } else {
+        try {
+            const url = new URL(href);
+            if (url.protocol === "http:" || url.protocol === "https:") {
+                if (SITE_HOSTS.has(url.hostname)) {
+                    internalPath = `${url.pathname}${url.search}${url.hash}`;
+                } else {
+                    external = true;
+                }
+            }
+        } catch {
+            // Fragments, mailto:, tel:, and malformed values fall through to a plain link.
+        }
+    }
+
+    if (internalPath) {
+        return <Link href={internalPath}>{children}</Link>;
+    }
+    if (external) {
+        return (
+            <a href={href} target="_blank" rel="noopener noreferrer">
+                {children}
+                <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+        );
+    }
+    return <a href={href}>{children}</a>;
+}
+
 export const portableTextComponents: PortableTextComponents = {
     types: {
         table: PortableTextTable,
         diagram: PortableTextDiagram,
+    },
+    marks: {
+        link: PortableTextLink,
     },
 };
