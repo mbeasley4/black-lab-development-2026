@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
     return [
       // The work section moved from /case-studies to /work; keep old links
       // and search rankings by redirecting every old URL to its new home.
+      // The Enduir project page was replaced in the portfolio by Haag-Streit.
+      {
+        source: "/work/enduir-cybersecurity-engineering",
+        destination: "/work",
+        permanent: true,
+      },
       {
         source: "/case-studies",
         destination: "/work",

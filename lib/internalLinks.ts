@@ -98,12 +98,14 @@ const PLATFORM_LINKS: Record<string, InternalLink[]> = {
   laravel: [SERVICES.laravel, SERVICES.custom],
   "custom next.js": [SERVICES.custom, SERVICES.performance],
   squarespace: [SERVICES.smallBusiness, SERVICES.performance],
+  marketo: [SERVICES.custom, SERVICES.conversion],
 };
 
 // Case study industry label -> industry page. Labels with no matching
 // industry page (restaurants, construction, media...) are left unlinked.
 const INDUSTRY_LINKS: Record<string, InternalLink> = {
   healthcare: INDUSTRIES.healthcare,
+  "medical devices": INDUSTRIES.healthcare,
   manufacturing: INDUSTRIES.manufacturing,
   "financial services": INDUSTRIES.professionalServices,
   associations: INDUSTRIES.professionalServices,

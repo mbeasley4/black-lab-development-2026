@@ -95,14 +95,20 @@ function ScoreRing({ label, score, delay }: { label: string; score: number; dela
   );
 }
 
-// ─── Hero visual: glass "launch report" panel with floating result chips ───
+// ─── Hero visual: glass "client results" panel ─────────────────────────────
+// Every number here is a measured result from a named project. Keep them in
+// sync with the project pages (data/projectDetails.ts).
 
+// Zero Gravity Aesthetics, Google PageSpeed Insights, desktop, Nov 2026.
 const scores = [
-  { label: "Performance", score: 100 },
+  { label: "Performance", score: 98 },
   { label: "Accessibility", score: 100 },
-  { label: "Best Practices", score: 100 },
+  { label: "Best Practices", score: 96 },
   { label: "SEO", score: 100 },
 ];
+
+// City View Tavern, clicks from Google search in equal 38-day windows.
+const searchClicks = { before: 19, after: 408 };
 
 function HeroVisual() {
   return (
@@ -118,19 +124,19 @@ function HeroVisual() {
             <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
             <span className="h-2.5 w-2.5 rounded-full bg-green-500/70" />
             <span className="ml-3 flex-1 truncate rounded-md bg-[#ffffff]/10 px-3 py-1 text-[11px] text-neutral-300 font-mono">
-              yourbusiness.com
+              recent client results
             </span>
           </div>
 
           <div className="p-6">
-            <div className="mb-5 flex items-center justify-between">
-              <span className="text-[11px] uppercase tracking-[0.2em] text-neutral-400 font-semibold">
-                Launch-day target
-              </span>
-              <span className="flex items-center gap-1.5 text-[11px] font-semibold text-neutral-300">
-                <span className="relative inline-flex h-2 w-2"><span className="absolute inline-flex h-full w-full rounded-full bg-volt-500 opacity-75 motion-safe:animate-ping" /><span className="relative inline-flex h-2 w-2 rounded-full bg-volt-500" /></span>
-                Live
-              </span>
+            <div className="mb-5 flex items-center justify-between gap-3">
+              <Link
+                href="/work/zero-gravity-performance-rebuild"
+                className="text-[11px] uppercase tracking-[0.2em] text-neutral-400 font-semibold hover:text-white transition-colors"
+              >
+                Zero Gravity Aesthetics
+              </Link>
+              <span className="shrink-0 text-[11px] font-semibold text-neutral-300">PageSpeed, desktop</span>
             </div>
             <div className="grid grid-cols-4 gap-2">
               {scores.map((s, i) => (
@@ -138,32 +144,37 @@ function HeroVisual() {
               ))}
             </div>
 
-            {/* Mini conversion sparkline */}
+            {/* Before / after: clicks from Google search */}
             <div className="mt-6 rounded-xl border border-white/5 bg-white/[0.02] p-4">
-              <div className="mb-2 flex items-baseline justify-between">
-                <span className="text-xs text-neutral-400">Leads / month</span>
-                <span className="text-xs font-semibold text-[#5f6a16]">↑ trending up</span>
+              <div className="mb-3 flex items-baseline justify-between gap-3">
+                <Link
+                  href="/work/city-view-tavern-wordpress-block-theme"
+                  className="text-[11px] uppercase tracking-[0.2em] text-neutral-400 font-semibold hover:text-white transition-colors"
+                >
+                  City View Tavern
+                </Link>
+                <span className="shrink-0 text-xs font-semibold text-[#5f6a16]">21× clicks from Google</span>
               </div>
-              <svg viewBox="0 0 200 48" className="h-12 w-full" aria-hidden="true">
-                <defs>
-                  <linearGradient id="hero-spark" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0%" stopColor="#a8b522" stopOpacity="0.35" />
-                    <stop offset="100%" stopColor="#a8b522" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                <path d="M0 42 L25 38 L50 40 L75 30 L100 32 L125 22 L150 18 L175 10 L200 4 L200 48 L0 48 Z" fill="url(#hero-spark)" />
-                <motion.path
-                  d="M0 42 L25 38 L50 40 L75 30 L100 32 L125 22 L150 18 L175 10 L200 4"
-                  fill="none"
-                  stroke="#8f9b1c"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 1.8, ease: EASE, delay: 1 }}
-                />
-              </svg>
+              <div className="space-y-2">
+                {[
+                  { label: "38 days before launch", value: searchClicks.before, bar: "bg-neutral-400/50" },
+                  { label: "38 days after launch", value: searchClicks.after, bar: "bg-volt-500" },
+                ].map((row, i) => (
+                  <div key={row.label} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1">
+                    <span className="text-xs text-neutral-400">{row.label}</span>
+                    <span className="text-xs font-bold text-white tabular-nums">{row.value} clicks</span>
+                    <div className="col-span-2 h-2 overflow-hidden rounded-full bg-[rgba(15,33,56,0.08)]" aria-hidden="true">
+                      <motion.div
+                        className={`h-full origin-left rounded-full ${row.bar}`}
+                        style={{ width: `${Math.max((row.value / searchClicks.after) * 100, 3)}%` }}
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: 1.2, ease: EASE, delay: 1.2 + i * 0.25 }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
