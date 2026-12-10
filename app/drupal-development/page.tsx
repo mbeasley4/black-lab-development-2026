@@ -448,7 +448,7 @@ export default function DrupalDevelopmentPage() {
         </div>
       </section>
 
-      <SelectedWork slugs={["enduir-cybersecurity-engineering", "global-environmental-products-wordpress-rebuild", "national-management-association-wordpress-platform"]} />
+      <SelectedWork slugs={["frischs-big-boy-wordpress-platform", "global-environmental-products-wordpress-rebuild", "national-management-association-wordpress-platform"]} />
 
       <FaqSection
         faqs={faqs.map((faq) => ({ question: faq.q, answer: faq.a }))}

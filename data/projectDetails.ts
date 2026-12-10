@@ -689,43 +689,77 @@ export const projectDetails: ProjectDetail[] = [
     ],
   },
   {
-    slug: "enduir-cybersecurity-engineering",
-    title: "Engineering Support for a Cybersecurity Firm",
-    industry: "Technology",
+    slug: "haag-streit-marketo-landing-page-template",
+    title: "One Marketo Landing Page Template for Every Haag-Streit Product",
+    industry: "Medical Devices",
     tagline:
-      "A security firm's website has to look as reliable as the service it sells, and run that way too.",
+      "Haag-Streit USA's marketing team can now launch a product landing page in Marketo by filling in a template, without touching code.",
     excerpt:
-      "Engineering support for a cybersecurity firm requiring reliability, scalability, and clean integration between systems.",
+      "A reusable Marketo Guided Landing Page template for Haag-Streit USA, with the Elara 900 slit lamp and METIS surgical microscope pages built from it. Text is edited in place, and images, links, buttons and sections are set from a panel.",
+    seoTitle: "Haag-Streit Marketo Landing Page Template",
+    metaDescription:
+      "How one Marketo Guided Landing Page template lets Haag-Streit USA's marketing team build product landing pages like Elara 900 and METIS without code.",
     main: {
-      src: "/images/work/enduir-screenshot.jpg",
-      alt: "Enduir cybersecurity website",
+      src: "/images/work/projects/haagstreit-elara-home.jpg",
+      alt: "Haag-Streit Elara 900 landing page with the product hero, brochure and video buttons, and a demo request form",
     },
-    gallery: [],
-    details: [
-      "Drupal 11 development",
-      "Performance optimization",
-      "Technical leadership and execution",
+    gallery: [
+      {
+        src: "/images/work/projects/haagstreit-metis-home.jpg",
+        alt: "Haag-Streit METIS landing page with two brochure buttons, a video button and a contact form",
+        caption: "The METIS surgical microscope page, built from the same template with different buttons and form options",
+      },
+      {
+        src: "/images/work/projects/haagstreit-elara-sections.jpg",
+        alt: "Elara 900 landing page sections: three feature columns with white paper downloads, an In the news column, a testimonial and a clinical image gallery",
+        caption: "Feature columns, news, testimonial and image gallery. Each section can be switched off per page",
+      },
     ],
-    metrics: [],
+    details: [
+      "One Marketo Guided Landing Page template for every product page",
+      "Click-to-edit text, with images, links, button labels and section visibility set in the Variables panel",
+      "Buttons that adapt to their link: PDF download, video pop-up, or scroll to the form",
+      "Optional lead form card, with a sticky call-to-action bar on mobile",
+      "Elara 900 and METIS product pages built from the same template",
+    ],
+    metrics: [
+      { value: "1", label: "Reusable template" },
+      { value: "2", label: "Product pages live" },
+    ],
     body: [
       {
-        heading: "The Engagement",
+        heading: "The Brief",
         paragraphs: [
-          "Enduir helps organizations build security into their core operations, from the boardroom to the backroom, so they can navigate crises and keep running. A firm selling resilience needs a web platform that demonstrates it.",
-          "Black Lab provided engineering support focused on three things: reliability, scalability, and clean integration between systems.",
+          "Haag-Streit USA sells ophthalmic equipment, from slit lamps to surgical microscopes, and promotes each product with its own campaign landing page in Marketo.",
+          "The goal was ease of use: one template the marketing team could reuse for any product, so a new page means filling in content and not editing HTML.",
         ],
       },
       {
-        heading: "Drupal 11 Development",
+        heading: "One Template for Every Product",
         paragraphs: [
-          "The platform runs on Drupal 11. Development work covered building and maintaining the site on a current, supported foundation, keeping it secure and maintainable for the long term.",
+          "The template is a Marketo Guided Landing Page. Headlines, body copy, feature lists and the testimonial are click-to-edit text blocks, so the team changes them directly on the page.",
+          "Everything else lives in Marketo's Variables panel: images, links, button labels, the product name sent with the form, and a show or hide switch for each section. The template ships with a complete example page, so a new product page starts as a working layout with content to replace.",
         ],
       },
       {
-        heading: "Performance and Technical Leadership",
+        heading: "Buttons That Adapt to Their Link",
         paragraphs: [
-          "Performance optimization kept the site fast and dependable under real conditions, not just in a staging environment.",
-          "Beyond hands-on development, Black Lab provided technical leadership and execution: making architecture decisions, keeping systems integrated cleanly, and seeing work through from plan to production.",
+          "The hero buttons work out what to do from the link they are given. A PDF link becomes a download. A YouTube, Vimeo or .mp4 link opens a video pop-up and adds a play button over the product image. A link to the form scrolls to it.",
+          "Leaving a link blank hides that button, and leaving an image blank hides that gallery tile, so the layout never shows an empty slot.",
+        ],
+      },
+      {
+        heading: "Built Around the Lead Form",
+        paragraphs: [
+          "An optional form card sits beside the hero with the Marketo form for that product. On phones, a sticky call-to-action bar keeps the form one tap away, and a closing band at the bottom of the page sends visitors back up to it.",
+          "The layout is responsive, images below the hero load lazily, and scroll animations are turned off for visitors who ask their device to reduce motion.",
+        ],
+      },
+      {
+        heading: "Two Pages, One Template",
+        paragraphs: [
+          "The Elara 900 slit lamp page uses every section: a brochure download and video in the hero, three feature columns with white papers, an In the news column, a testimonial and a clinical image gallery.",
+          "The METIS surgical microscope page comes from the same template with two brochure buttons, different form options and the image gallery switched off. Neither page needed template changes to look the way it does.",
         ],
       },
     ],
