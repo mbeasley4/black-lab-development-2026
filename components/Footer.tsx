@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import CookieSettingsButton from "./CookieSettingsButton";
+import { FOOTER_LINK_GROUPS } from "@/lib/internalLinks";
 
 export default function Footer() {
     return (
@@ -110,6 +111,27 @@ export default function Footer() {
                     </ul>
                 </div>
             </div>
+
+            {/* Deep links to service, platform, industry and partner pages */}
+            <nav
+                aria-label="Services, platforms and industries"
+                className="mx-auto max-w-375 px-6 sm:px-10 md:px-14 lg:px-20 pb-20 grid grid-cols-2 md:grid-cols-12 gap-y-12 gap-x-6 border-t border-neutral-800 pt-16"
+            >
+                {FOOTER_LINK_GROUPS.map((group) => (
+                    <div key={group.heading} className="md:col-span-3">
+                        <h4 className="text-neutral-300 text-xs uppercase tracking-widest mb-2">
+                            {group.heading}
+                        </h4>
+                        <ul className="space-y-3 text-sm">
+                            {group.links.map((link) => (
+                                <li key={link.href}>
+                                    <Link href={link.href} className="hover:text-neutral-200">{link.label}</Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </nav>
 
             {/* Bottom */}
             <div className="band-navy px-6 py-5 flex flex-col items-center justify-center gap-3 text-center text-[11px] tracking-widest uppercase text-neutral-400 sm:flex-row sm:gap-4">

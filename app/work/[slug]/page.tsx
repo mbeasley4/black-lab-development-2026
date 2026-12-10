@@ -11,6 +11,8 @@ import PageClose from "@/components/PageClose";
 import { portableTextComponents } from "@/components/PortableTextComponents";
 import { projects, type Project } from "@/data/projects";
 import { getProjectDetail, type DetailSection } from "@/data/projectDetails";
+import RelatedServices from "@/components/RelatedServices";
+import { getCaseStudyLinks } from "@/lib/internalLinks";
 
 // "More Work" shows the next projects in portfolio order (as on /work),
 // wrapping at the end. Every portfolio project with a slug has a page.
@@ -478,6 +480,21 @@ export default async function CaseStudyPage({
           </div>
         </section>
       )}
+
+      {/* ─── RELATED SERVICES ─────────────────────────── */}
+      <section className="border-t border-neutral-800 py-20">
+        <div className="mx-auto max-w-375 px-6 sm:px-10 md:px-14 lg:px-20">
+          <RelatedServices
+            heading="Need Something Similar?"
+            eyebrow="How I Can Help"
+            links={getCaseStudyLinks(
+              // Sanity case studies may not set a platform; fall back to the portfolio card.
+              study.platform ?? projects.find((p) => p.slug === slug)?.platform,
+              study.industry,
+            )}
+          />
+        </div>
+      </section>
 
       {/* ─── MORE WORK ────────────────────────────────── */}
       {moreProjects.length > 0 && (
