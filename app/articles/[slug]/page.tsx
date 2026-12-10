@@ -1,4 +1,6 @@
 import Image from "next/image";
+import RelatedServices from "@/components/RelatedServices";
+import { getArticleLinks } from "@/lib/internalLinks";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PortableText } from "next-sanity";
@@ -305,6 +307,13 @@ export default async function ArticlePage({
                 <article className="prose max-w-none">
                     {article.body && <PortableText value={article.body} components={portableTextComponents} />}
                 </article>
+
+                {/* Related services — contextual links to the pages this topic leads to */}
+                <RelatedServices
+                    className="mt-16 pt-10 border-t border-neutral-800"
+                    heading="Put This Into Practice"
+                    links={getArticleLinks(article.title, article.excerpt)}
+                />
 
                 {/* Author bio — expertise signal for AI systems */}
                 <div className="mt-16 pt-10 border-t border-neutral-800">

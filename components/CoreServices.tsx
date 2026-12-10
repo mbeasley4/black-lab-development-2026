@@ -1,6 +1,10 @@
+import Link from "next/link";
+
 const edges = [
     {
         label: "Engineering-first",
+        href: "/services/custom-web-development",
+        linkLabel: "Custom web development",
         description: "No templates. No shortcuts. Built for performance from the start.",
         icon: (
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -10,6 +14,8 @@ const edges = [
     },
     {
         label: "SEO-first architecture",
+        href: "/services/website-performance-optimization",
+        linkLabel: "Speed & Core Web Vitals optimization",
         description: "Clean structure, fast load times, and built to rank from day one.",
         icon: (
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -19,6 +25,8 @@ const edges = [
     },
     {
         label: "Conversion-driven UX",
+        href: "/services/conversion-optimization",
+        linkLabel: "Conversion rate optimization",
         description: "Every page is designed to move users toward action.",
         icon: (
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -76,6 +84,13 @@ export default function CoreServices() {
                             <p className="text-sm text-neutral-400 leading-relaxed flex-1 group-hover:text-neutral-400 transition-colors duration-200">
                                 {edge.description}
                             </p>
+                            <Link
+                                href={edge.href}
+                                className="mt-6 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-volt-500 hover:text-white transition-colors duration-200"
+                            >
+                                {edge.linkLabel}
+                                <span aria-hidden="true">→</span>
+                            </Link>
                         </div>
                     ))}
                 </div>
