@@ -360,6 +360,7 @@ export default function WhiteLabelWebDevelopmentPage() {
       <FounderByline />
 
       <PageClose
+          reviewLink={false}
         title="Send Me the Build You Need Staffed"
         body="Brief, comps, or just the problem — I'll reply with scope, timeline, and a partner rate."
         secondaryHref="/partners"

@@ -9,6 +9,8 @@ interface PageCloseProps {
   secondaryLabel: string;
   primaryHref?: string;
   primaryLabel?: string;
+  /** Offer the written site review as a lighter step. Off for agency pages. */
+  reviewLink?: boolean;
 }
 
 // Closing call to action: a short headline, one line of copy, and two
@@ -20,6 +22,7 @@ export default function PageClose({
   secondaryLabel,
   primaryHref = "/contact",
   primaryLabel = "Schedule a Call",
+  reviewLink = true,
 }: PageCloseProps) {
   return (
     <section className="relative w-full overflow-hidden bg-surface px-6 py-20 sm:px-10 md:px-14 md:py-24 lg:px-20">
@@ -89,6 +92,14 @@ export default function PageClose({
             >
               {secondaryLabel}
             </a>
+            {reviewLink && (
+              <a
+                href="/contact?type=review#contact-form"
+                className="text-center text-sm font-semibold text-neutral-700 underline decoration-volt-500 decoration-2 underline-offset-4 hover:text-neutral-950"
+              >
+                Not ready for a call? Get a quick site review
+              </a>
+            )}
           </div>
         </div>
       </div>

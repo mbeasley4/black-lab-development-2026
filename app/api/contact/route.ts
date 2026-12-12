@@ -21,6 +21,38 @@ function escapeHtml(value: string) {
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// A domain with an optional scheme and path, e.g. "example.com/shop".
+const WEBSITE_RE = /^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+([/?#]\S*)?$/i;
+
+type Source = { landingPage: string; referrer: string; pages: string[] };
+
+// The browser reports where the visitor came from. Treat it as untrusted:
+// keep only short strings and a bounded list.
+function readSource(value: unknown): Source {
+    const text = (v: unknown) => (typeof v === "string" ? v.slice(0, 300) : "");
+    const input = (value ?? {}) as Record<string, unknown>;
+    const pages = Array.isArray(input.pages)
+        ? input.pages.filter((p): p is string => typeof p === "string").slice(-15).map((p) => p.slice(0, 300))
+        : [];
+    return { landingPage: text(input.landingPage), referrer: text(input.referrer), pages };
+}
+
+function sourceHtml(source: Source) {
+    // The last page is the contact page itself; the one before it is what
+    // prompted the inquiry.
+    const previousPage = source.pages.length > 1 ? source.pages[source.pages.length - 2] : "";
+    const rows = [
+        ["Came from", source.referrer || "Direct or not shared"],
+        ["Landed on", source.landingPage || "Unknown"],
+        ["Page before contact", previousPage || "None (went straight to contact)"],
+        ["Pages viewed", source.pages.join(" → ") || "Unknown"],
+    ];
+    return `
+        <hr />
+        <p><strong>Where this inquiry came from</strong></p>
+        ${rows.map(([label, value]) => `<p><strong>${label}:</strong> ${escapeHtml(value)}</p>`).join("\n        ")}
+      `;
+}
 
 export async function POST(req: Request) {
     const config = getEmailConfig();
@@ -37,16 +69,26 @@ export async function POST(req: Request) {
         const name = typeof body?.name === "string" ? body.name.trim() : "";
         const email = typeof body?.email === "string" ? body.email.trim() : "";
         const message = typeof body?.message === "string" ? body.message.trim() : "";
+        const website = typeof body?.website === "string" ? body.website.trim() : "";
+        const isReview = body?.inquiryType === "review";
+        const source = readSource(body?.source);
         const turnstileToken = body?.turnstileToken;
 
-        if (!name || !email || !message) {
+        // A site review needs the site; a project inquiry needs a message.
+        if (!name || !email || (isReview ? !website : !message)) {
             return NextResponse.json(
                 { error: "Missing fields" },
                 { status: 400 }
             );
         }
 
-        if (!EMAIL_RE.test(email) || name.length > 200 || message.length > 10000) {
+        if (
+            !EMAIL_RE.test(email) ||
+            name.length > 200 ||
+            message.length > 10000 ||
+            website.length > 300 ||
+            (website && !WEBSITE_RE.test(website))
+        ) {
             return NextResponse.json(
                 { error: "Invalid fields" },
                 { status: 400 }
@@ -77,12 +119,15 @@ export async function POST(req: Request) {
         const { error } = await resend.emails.send({
             from: config.from,
             to: [config.to],
-            subject: `New Contact — ${name.replace(/[\r\n]+/g, " ")}`,
+            subject: `${isReview ? "Site Review Request" : "New Contact"} — ${name.replace(/[\r\n]+/g, " ")}`,
             replyTo: email,
             html: `
         <p><strong>Name:</strong> ${escapeHtml(name)}</p>
         <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-        <p>${escapeHtml(message).replace(/\n/g, "<br />")}</p>
+        <p><strong>Type:</strong> ${isReview ? "Site review request" : "Project inquiry"}</p>
+        ${website ? `<p><strong>Website:</strong> ${escapeHtml(website)}</p>` : ""}
+        ${message ? `<p>${escapeHtml(message).replace(/\n/g, "<br />")}</p>` : ""}
+        ${sourceHtml(source)}
       `,
         });
 

@@ -324,6 +324,22 @@ export default async function ArticlePage({
                     {article.body && <PortableText value={article.body} components={portableTextComponents} />}
                 </article>
 
+                {/* Lighter next step for readers who aren't ready for a call */}
+                <aside className="mt-14 rounded-2xl border border-neutral-800 bg-white/[0.03] p-6 sm:p-8">
+                    <p className="text-lg font-semibold text-white">
+                        Wondering how your own site holds up?
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-400 max-w-2xl">
+                        Send me the address and I&apos;ll reply by email with the first few things I&apos;d fix and why. Free, short, and no call required.
+                    </p>
+                    <Link
+                        href="/contact?type=review#contact-form"
+                        className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white underline decoration-volt-500 decoration-2 underline-offset-4 hover:decoration-current"
+                    >
+                        Get a quick site review <span aria-hidden="true">→</span>
+                    </Link>
+                </aside>
+
                 {/* Related services — contextual links to the pages this topic leads to */}
                 <RelatedServices
                     className="mt-16 pt-10 border-t border-neutral-800"
@@ -355,7 +371,7 @@ export default async function ArticlePage({
                                 Senior Web Developer &amp; Founder, Black Lab Development
                             </p>
                             <p className="text-sm text-neutral-400 leading-relaxed max-w-xl">
-                                Michael Beasley is a Cincinnati-based web developer with 15+ years of experience building B2B websites, manufacturing platforms, and revenue-focused digital infrastructure. He specializes in conversion architecture, technical SEO, and Next.js / WordPress development for industrial and technical B2B companies.
+                                Michael Beasley is a Cincinnati-based web developer with 15+ years of experience building websites for small businesses, agencies, and national brands. He specializes in custom web design and development, conversion optimization, technical SEO, and Next.js / WordPress builds.
                             </p>
                         </div>
                     </div>

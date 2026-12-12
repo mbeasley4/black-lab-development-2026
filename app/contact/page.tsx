@@ -49,7 +49,14 @@ const localBusinessSchema = {
   ],
 };
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ type?: string }>;
+}) {
+  const { type } = await searchParams;
+  const defaultType = type === "review" ? "review" : "project";
+
   return (
     <>
       <JsonLd data={localBusinessSchema} />
@@ -111,10 +118,22 @@ export default function ContactPage() {
               The focus is always on solving the right problem — not selling a
               package.
             </p>
+
+            <div id="site-review" className="mt-10 scroll-mt-32 rounded-2xl border border-neutral-800 bg-white/[0.03] p-6">
+              <h3 className="text-xl font-medium mb-3">
+                Not Ready for a Call? Get a Quick Site Review.
+              </h3>
+              <p className="text-neutral-400 leading-relaxed">
+                Send me your website address and I&apos;ll reply by email with the
+                first few things I&apos;d fix and why. It&apos;s free, it&apos;s short, and
+                nobody will make you sit through a slide deck. Choose
+                &ldquo;Get a quick site review&rdquo; in the form.
+              </p>
+            </div>
           </div>
 
           {/* Contact Form */}
-          <div className="rounded-2xl border border-neutral-800 bg-neutral-950 p-8 lg:p-10">
+          <div id="contact-form" className="scroll-mt-32 rounded-2xl border border-neutral-800 bg-neutral-950 p-8 lg:p-10">
             <h3 className="text-2xl font-medium mb-6">
               Start the Conversation
             </h3>
@@ -125,7 +144,7 @@ export default function ContactPage() {
               it&apos;s a good fit.
             </p>
 
-            <ContactForm />
+            <ContactForm defaultType={defaultType} />
           </div>
         </div>
       </section>
@@ -134,6 +153,7 @@ export default function ContactPage() {
       <section className="relative overflow-hidden border-t border-neutral-900">
         {/* ================= CLOSE ================= */}
         <PageClose
+          reviewLink={false}
           title="Not Ready to Talk Yet?"
           body="Look through the work and services first, then reach out when you're ready."
           primaryHref="/work"

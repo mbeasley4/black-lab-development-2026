@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { trackPageView } from "@/lib/analytics";
+import { recordPageVisit } from "@/lib/attribution";
 
 /**
  * Pushes a `page_view` event to the dataLayer on every SPA route change,
@@ -17,6 +18,7 @@ export default function RouteChangeTracker() {
 
   useEffect(() => {
     trackPageView();
+    recordPageVisit(pathname);
   }, [pathname]);
 
   return null;

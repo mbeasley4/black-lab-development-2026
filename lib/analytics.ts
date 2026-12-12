@@ -45,10 +45,17 @@ export function trackFormSubmit(formName: string): void {
   });
 }
 
-export function trackContactSubmit(): void {
+export function trackContactSubmit(details?: {
+  inquiryType?: string;
+  landingPage?: string;
+  previousPage?: string;
+}): void {
   push({
     event: "contact_submit",
     form_name: "Contact",
     source: "Website",
+    inquiry_type: details?.inquiryType,
+    landing_page: details?.landingPage,
+    previous_page: details?.previousPage,
   });
 }
