@@ -11,7 +11,7 @@ test('has correct title and hero heading', async ({ page }) => {
 test('main navigation links are present', async ({ page }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Primary navigation' });
-  await expect(nav.getByRole('link', { name: 'What We Build' })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'What I Build' })).toBeVisible();
   await expect(nav.getByRole('link', { name: "Who It's For" })).toBeVisible();
   await expect(nav.getByRole('link', { name: 'My Work' })).toBeVisible();
   await expect(nav.getByRole('link', { name: 'Partners', exact: true })).toHaveCount(0);
@@ -25,9 +25,9 @@ test('"All articles" link navigates to articles', async ({ page }) => {
   await expect(page).toHaveURL(/\/articles/);
 });
 
-test('"Get in Touch" CTA navigates to contact page', async ({ page }) => {
+test('hero "Schedule a Call" CTA navigates to contact page', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Get in Touch' }).click();
+  await page.getByRole('main').getByRole('link', { name: 'Schedule a Call' }).first().click();
   await expect(page).toHaveURL(/\/contact/);
 });
 
@@ -69,10 +69,10 @@ test('/services/manufacturing-website-design redirects to /partners', async ({ p
 
 // ─── Services & Industries ─────────────────────────────────────────────────────
 
-test('"What We Build" nav link navigates to services', async ({ page }) => {
+test('"What I Build" nav link navigates to services', async ({ page }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Primary navigation' });
-  await nav.getByRole('link', { name: 'What We Build' }).click();
+  await nav.getByRole('link', { name: 'What I Build' }).click();
   await expect(page).toHaveURL(/\/services/);
   await expect(page.getByRole('heading').first()).toBeVisible();
 });

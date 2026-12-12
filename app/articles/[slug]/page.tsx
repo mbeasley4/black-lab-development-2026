@@ -48,9 +48,9 @@ export async function generateMetadata({
 
   if (!description && article.body) {
     description = article.body
-      .filter((block: any) => block._type === "block")
-      .map((block: any) =>
-        block.children?.map((child: any) => child.text ?? "").join("") ?? ""
+      .filter((block: PtBlock) => block._type === "block")
+      .map((block: PtBlock) =>
+        block.children?.map((child: PtChild) => child.text ?? "").join("") ?? ""
       )
       .join(" ");
   }
@@ -103,23 +103,36 @@ const RELATED_POSTS_QUERY = `*[_type == "post" && slug.current != $slug] | order
   publishedAt
 }`;
 
-function extractText(body: any[]): string {
+type PtChild = { text?: string };
+type PtBlock = { _type: string; children?: PtChild[] };
+
+// Stable pseudo-random order: varies by article, but is the same on every
+// render, so the page can be cached and re-rendered without reshuffling.
+function hashString(value: string): number {
+    let hash = 0;
+    for (let i = 0; i < value.length; i++) {
+        hash = (hash * 31 + value.charCodeAt(i)) | 0;
+    }
+    return hash;
+}
+
+function extractText(body: PtBlock[]): string {
     if (!body) return "";
     return body
-        .filter((block: any) => block._type === "block")
-        .map((block: any) =>
-            block.children?.map((child: any) => child.text ?? "").join("") ?? ""
+        .filter((block: PtBlock) => block._type === "block")
+        .map((block: PtBlock) =>
+            block.children?.map((child: PtChild) => child.text ?? "").join("") ?? ""
         )
         .join(" ");
 }
 
-function estimateReadTime(body: any[]): number {
+function estimateReadTime(body: PtBlock[]): number {
     const text = extractText(body);
     const words = text.trim().split(/\s+/).filter(Boolean).length;
     return Math.max(1, Math.ceil(words / 200));
 }
 
-function countWords(body: any[]): number {
+function countWords(body: PtBlock[]): number {
     const text = extractText(body);
     return text.trim().split(/\s+/).filter(Boolean).length;
 }
@@ -153,7 +166,10 @@ export default async function ArticlePage({
     const readTime = estimateReadTime(article.body);
     const wordCount = countWords(article.body);
     const shuffledRelated = [...relatedArticles]
-        .sort(() => Math.random() - 0.5)
+        .sort(
+            (a: { slug: { current: string } }, b: { slug: { current: string } }) =>
+                hashString(slug + a.slug.current) - hashString(slug + b.slug.current)
+        )
         .slice(0, 3);
 
     const description = article.metaDescription ?? article.excerpt ?? "";

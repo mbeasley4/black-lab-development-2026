@@ -8,6 +8,16 @@ type HubspotFormProps = {
     region?: string;
 };
 
+type HubspotForms = {
+    forms: { create: (options: Record<string, string>) => void };
+};
+
+declare global {
+    interface Window {
+        hbspt?: HubspotForms;
+    }
+}
+
 export default function HubspotForm({
     portalId,
     formId,
@@ -19,8 +29,8 @@ export default function HubspotForm({
         if (!formRef.current) return;
 
         // Prevent duplicate form loads
-        if ((window as any).hbspt) {
-            (window as any).hbspt.forms.create({
+        if (window.hbspt) {
+            window.hbspt.forms.create({
                 region,
                 portalId,
                 formId,
@@ -33,7 +43,7 @@ export default function HubspotForm({
         script.src = "https://js.hsforms.net/forms/v2.js";
         script.async = true;
         script.onload = () => {
-            (window as any).hbspt.forms.create({
+            window.hbspt?.forms.create({
                 region,
                 portalId,
                 formId,

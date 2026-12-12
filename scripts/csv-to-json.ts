@@ -5,7 +5,7 @@ import csv from "csv-parser";
 const INPUT_CSV = path.resolve("articles.csv");
 const OUTPUT_JSON = path.resolve("data/articles.json");
 
-const results: any[] = [];
+const results: Record<string, unknown>[] = [];
 
 fs.createReadStream(INPUT_CSV)
     .pipe(csv())

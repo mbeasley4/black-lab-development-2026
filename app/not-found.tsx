@@ -1,3 +1,4 @@
+import Link from "next/link";
 import CallToAction from "@/components/CallToAction";
 
 export default function NotFound() {
@@ -44,19 +45,19 @@ export default function NotFound() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center mb-12">
-              <a
+              <Link
                 href="/"
                 className="btn btn-primary"
               >
                 Back to Home
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="/work"
                 className="btn btn-secondary"
               >
                 View My Work
-              </a>
+              </Link>
             </div>
           </div>
         </div>
