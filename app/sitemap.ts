@@ -33,6 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/services/conversion-optimization`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/services/custom-web-development`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/services/website-performance-optimization`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE_URL}/services/website-maintenance`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/partners`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE_URL}/partners/white-label-web-development`, changeFrequency: "monthly", priority: 0.75 },
     { url: `${BASE_URL}/partners/seo-fulfillment`, changeFrequency: "monthly", priority: 0.75 },

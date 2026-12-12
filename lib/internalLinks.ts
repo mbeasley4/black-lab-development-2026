@@ -149,7 +149,7 @@ export const FOOTER_LINK_GROUPS: { heading: string; links: { href: string; label
       { href: SERVICES.custom.href, label: "Custom Web Development" },
       { href: SERVICES.performance.href, label: "Core Web Vitals Optimization" },
       { href: SERVICES.conversion.href, label: "Conversion Rate Optimization" },
-      { href: "/services#website-maintenance", label: "Website Maintenance" },
+      { href: "/services/website-maintenance", label: "Website Maintenance" },
       { href: "/cincinnati-web-developer", label: "Cincinnati Web Developer" },
     ],
   },

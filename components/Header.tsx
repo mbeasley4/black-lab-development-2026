@@ -72,7 +72,7 @@ const SERVICES: ServiceCard[] = [
     },
     {
         title: "Website maintenance",
-        href: "/services#website-maintenance",
+        href: "/services/website-maintenance",
         description: "Updates, backups & small changes",
     },
 ];

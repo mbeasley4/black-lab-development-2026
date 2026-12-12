@@ -112,7 +112,7 @@ const serviceListSchema = {
       item: {
         "@type": "Service",
         name: "Website Maintenance",
-        url: "https://blacklabdev.com/services#website-maintenance",
+        url: "https://blacklabdev.com/services/website-maintenance",
         description:
           "Monthly website maintenance: updates, backups, security monitoring, and small changes handled by the developer who built the site.",
         provider: { "@type": "Organization", "@id": "https://blacklabdev.com/#business" },
@@ -465,10 +465,10 @@ export default function ServicesPage() {
               Maintenance is scoped to your site and quoted after a short conversation.
             </p>
             <Link
-              href="/contact"
+              href="/services/website-maintenance"
               className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-neutral-300 transition-colors duration-200"
             >
-              Ask about maintenance <span aria-hidden="true">→</span>
+              How maintenance works <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
