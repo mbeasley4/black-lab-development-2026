@@ -116,7 +116,8 @@ export default async function ContactPage({
 
             <p className="text-neutral-500 text-sm leading-relaxed">
               The focus is always on solving the right problem — not selling a
-              package.
+              package. If the honest answer is &ldquo;you don&apos;t need me for
+              that,&rdquo; you&apos;ll get that answer.
             </p>
 
             <div id="site-review" className="mt-10 scroll-mt-32 rounded-2xl border border-neutral-800 bg-white/[0.03] p-6">
@@ -141,7 +142,8 @@ export default async function ContactPage({
             <p className="text-neutral-400 leading-relaxed mb-8">
               Share a bit about your project, goals, or challenges. You&apos;ll hear
               back from me directly to talk through next steps and whether
-              it&apos;s a good fit.
+              it&apos;s a good fit. No sales team will follow up, mostly because
+              there isn&apos;t one.
             </p>
 
             <ContactForm defaultType={defaultType} />

@@ -184,7 +184,7 @@ export default function ContactForm({ defaultType = "project" }: { defaultType?:
                 <p className="text-white text-sm" role="status">
                     {isReview
                         ? "Got it. I'll take a look at your site and reply by email."
-                        : "Message sent successfully."}
+                        : "Message sent. It goes straight to me, so expect a reply from an actual person."}
                 </p>
             )}
             {success === false && (

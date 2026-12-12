@@ -37,7 +37,7 @@ export default function FounderStrip() {
               Michael Beasley
             </h2>
             <p className="text-lg text-neutral-300 leading-relaxed max-w-2xl mb-6">
-              Senior web developer and founder of Black Lab Development. Every engagement is hands-on — you work directly with the person writing the code, making the technical decisions, and owning the outcome. No handoffs. No layers.
+              Senior web developer, founder of Black Lab Development, and the entire org chart. You work directly with the person writing the code, making the technical decisions, and owning the outcome. If something goes wrong, you already know who to call.
             </p>
 
             {/* Credentials */}
