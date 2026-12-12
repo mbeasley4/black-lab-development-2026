@@ -102,6 +102,7 @@ const INDUSTRY_LINKS: { label: string; href: string; description: string }[] = [
     { label: "Professional services", href: "/industries/professional-services", description: "Build trust and bring in inquiries" },
     { label: "Healthcare", href: "/industries/healthcare", description: "Online booking & accessibility" },
     { label: "Ecommerce", href: "/industries/ecommerce", description: "Stores built for speed & sales" },
+    { label: "Education", href: "/industries/education", description: "School news & accessible reading" },
 ];
 
 export default function Header() {

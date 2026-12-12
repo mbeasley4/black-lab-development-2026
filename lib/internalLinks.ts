@@ -68,6 +68,11 @@ const INDUSTRIES = {
     label: "Professional services website design",
     description: "Sites that build trust and bring in B2B enquiries.",
   },
+  education: {
+    href: "/industries/education",
+    label: "Education website design",
+    description: "Accessible, easy-to-publish sites for schools and training providers.",
+  },
   ecommerce: {
     href: "/industries/ecommerce",
     label: "Ecommerce website development",
@@ -94,6 +99,7 @@ const INDUSTRY_LINKS: Record<string, InternalLink> = {
   manufacturing: INDUSTRIES.manufacturing,
   "financial services": INDUSTRIES.professionalServices,
   associations: INDUSTRIES.professionalServices,
+  education: INDUSTRIES.education,
 };
 
 function dedupe(links: InternalLink[]): InternalLink[] {
@@ -167,6 +173,7 @@ export const FOOTER_LINK_GROUPS: { heading: string; links: { href: string; label
       { href: INDUSTRIES.manufacturing.href, label: "Manufacturing" },
       { href: INDUSTRIES.healthcare.href, label: "Healthcare" },
       { href: INDUSTRIES.professionalServices.href, label: "Professional Services" },
+      { href: INDUSTRIES.education.href, label: "Education" },
       { href: INDUSTRIES.ecommerce.href, label: "Ecommerce" },
     ],
   },

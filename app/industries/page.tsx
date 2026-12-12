@@ -11,19 +11,19 @@ import SelectedWork from "@/components/SelectedWork";
 export const metadata: Metadata = {
   title: "Web Design & Development by Industry",
   description:
-    "Website design and development for manufacturing, healthcare, ecommerce and professional services businesses, built directly by a senior web developer.",
+    "Website design and development for manufacturing, healthcare, ecommerce, professional services and education, built directly by a senior web developer.",
   alternates: { canonical: "/industries" },
   openGraph: {
     title: "Web Design & Development by Industry | Black Lab Dev",
     description:
-      "Website design and development for manufacturing, healthcare, ecommerce and professional services businesses, built directly by a senior web developer.",
+      "Website design and development for manufacturing, healthcare, ecommerce, professional services and education, built directly by a senior web developer.",
     url: "/industries",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     title: "Web Design & Development by Industry | Black Lab Dev",
     description:
-      "Website design and development for manufacturing, healthcare, ecommerce and professional services businesses, built directly by a senior web developer.",
+      "Website design and development for manufacturing, healthcare, ecommerce, professional services and education, built directly by a senior web developer.",
     images: [DEFAULT_OG_IMAGE.url],
   },
 };
@@ -103,6 +103,25 @@ const industries = [
       </>
     ),
   },
+  {
+    title: "Education",
+    href: "/industries/education",
+    image: "/images/industries-education-hero-bg.jpg",
+    description: (
+      <>
+        <p className="mb-4">
+          A school produces a story a day, and most families read it on a phone.
+          The site has to be easy for staff to publish to and easy for everyone
+          to read. I designed and built Buzzworthy, the news site for Seven Hills
+          School, on exactly that brief.
+        </p>
+        <p className="text-neutral-500 text-sm">
+          News and editorial sites, accessible design, and templates a
+          communications team can run without a developer.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const webPageSchema = {
@@ -112,7 +131,7 @@ const webPageSchema = {
   name: "Web Design & Development by Industry",
   url: "https://blacklabdev.com/industries",
   description:
-    "Website design and development for manufacturing, healthcare, ecommerce and professional services businesses, built directly by a senior web developer.",
+    "Website design and development for manufacturing, healthcare, ecommerce, professional services and education, built directly by a senior web developer.",
   publisher: { "@type": "Organization", "@id": "https://blacklabdev.com/#business" },
   breadcrumb: {
     "@type": "BreadcrumbList",
@@ -128,12 +147,13 @@ const itemListSchema = {
   "@type": "ItemList",
   name: "Industries Served by Black Lab Development",
   url: "https://blacklabdev.com/industries",
-  numberOfItems: 4,
+  numberOfItems: 5,
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Manufacturing & Industrial", url: "https://blacklabdev.com/industries/manufacturing" },
     { "@type": "ListItem", position: 2, name: "B2B & Professional Services", url: "https://blacklabdev.com/industries/professional-services" },
     { "@type": "ListItem", position: 3, name: "Healthcare & Life Sciences", url: "https://blacklabdev.com/industries/healthcare" },
     { "@type": "ListItem", position: 4, name: "Ecommerce & DTC", url: "https://blacklabdev.com/industries/ecommerce" },
+    { "@type": "ListItem", position: 5, name: "Education", url: "https://blacklabdev.com/industries/education" },
   ],
 };
 
@@ -146,10 +166,10 @@ export default function IndustriesPage() {
         label="Industries"
         title="Web Design and Development by Industry"
         titleHighlight="by Industry"
-        description="I've built websites for manufacturers, clinics, online stores and professional firms. Here's what matters most in each."
+        description="I've built websites for manufacturers, clinics, online stores, professional firms and schools. Here's what matters most in each."
         backgroundImage="/images/industries-hero-bg.jpg"
         imagePosition="85% 50%"
-        badges={["Manufacturing", "Healthcare", "Ecommerce", "Professional services"]}
+        badges={["Manufacturing", "Healthcare", "Ecommerce", "Professional services", "Education"]}
       />
 
       {/* ================= INDUSTRIES ================= */}

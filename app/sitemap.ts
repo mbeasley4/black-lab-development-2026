@@ -42,6 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/industries/manufacturing`, changeFrequency: "monthly", priority: 0.75 },
     { url: `${BASE_URL}/industries/professional-services`, changeFrequency: "monthly", priority: 0.75 },
     { url: `${BASE_URL}/industries/healthcare`, changeFrequency: "monthly", priority: 0.75 },
+    { url: `${BASE_URL}/industries/education`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/industries/ecommerce`, changeFrequency: "monthly", priority: 0.75 },
     { url: `${BASE_URL}/work`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE_URL}/articles`, changeFrequency: "weekly", priority: 0.7 },
