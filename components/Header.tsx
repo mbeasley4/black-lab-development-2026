@@ -47,82 +47,61 @@ type ServiceCard = {
     description: string;
 };
 
-const DEV_SERVICES: ServiceCard[] = [
-    {
-        title: "Custom web development",
-        href: "/services/custom-web-development",
-        description: "Next.js & full-stack builds",
-    },
+// The four core services. Platform pages (WordPress, Drupal, Laravel, Shopify)
+// are linked from /services and the footer, not from this menu.
+const SERVICES: ServiceCard[] = [
     {
         title: "Small business websites",
         href: "/services/small-business-website-design",
-        description: "Custom sites, no templates",
-    },
-];
-
-const PLATFORM_SERVICES: ServiceCard[] = [
-    {
-        title: "WordPress development",
-        href: "/wordpress-development",
-        description: "Custom themes, no page builders",
+        description: "A custom site, not a template",
     },
     {
-        title: "Drupal development",
-        href: "/drupal-development",
-        description: "Content models & custom modules",
+        title: "Custom web development",
+        href: "/services/custom-web-development",
+        description: "Web apps, portals & custom features",
     },
-    {
-        title: "Laravel development",
-        href: "/laravel-development",
-        description: "APIs, integrations & platforms",
-    },
-    {
-        title: "Shopify development",
-        href: "/shopify-development",
-        description: "Custom Liquid themes & apps",
-    },
-];
-
-const OPT_SERVICES: ServiceCard[] = [
     {
         title: "Conversion optimization",
         href: "/services/conversion-optimization",
-        description: "More leads from current traffic",
+        description: "More leads from the visitors you have",
     },
     {
         title: "Performance optimization",
         href: "/services/website-performance-optimization",
-        description: "Core Web Vitals & technical SEO",
+        description: "Faster pages, easier to find on Google",
     },
+    {
+        title: "Website maintenance",
+        href: "/services#website-maintenance",
+        description: "Updates, backups & small changes",
+    },
+];
+
+// Desktop menu columns: two services to build, two to improve, one to maintain.
+const SERVICE_GROUPS: { label: string; items: ServiceCard[] }[] = [
+    { label: "Build", items: SERVICES.slice(0, 2) },
+    { label: "Improve", items: SERVICES.slice(2, 4) },
+    { label: "Maintain", items: SERVICES.slice(4) },
 ];
 
 // Flat list for mobile drawer
 const SERVICE_LINKS: { label: string; href: string }[] = [
     { label: "All services", href: "/services" },
-    { label: "Custom web development", href: "/services/custom-web-development" },
-    { label: "Small business websites", href: "/services/small-business-website-design" },
-    { label: "Conversion optimization", href: "/services/conversion-optimization" },
-    { label: "Performance optimization", href: "/services/website-performance-optimization" },
-    { label: "WordPress development", href: "/wordpress-development" },
-    { label: "Drupal development", href: "/drupal-development" },
-    { label: "Laravel development", href: "/laravel-development" },
-    { label: "Shopify development", href: "/shopify-development" },
+    ...SERVICES.map((s) => ({ label: s.title, href: s.href })),
 ];
 
 // Industries megamenu links (verticals only — "All industries" appears in the footer)
 // The two audiences from the homepage "Who It's For" section, shown above the industries.
 const AUDIENCE_LINKS: { label: string; href: string; description: string }[] = [
-    { label: "Small businesses", href: "/services/small-business-website-design", description: "Custom sites that bring in customers" },
-    { label: "Agency partners", href: "/partners", description: "White-label development under your brand" },
+    { label: "Small businesses", href: "/services/small-business-website-design", description: "Sites that bring in customers" },
+    { label: "Agency partners", href: "/partners", description: "I build it, you put your name on it" },
 ];
 
 const INDUSTRY_LINKS: { label: string; href: string; description: string }[] = [
-    { label: "Manufacturing", href: "/industries/manufacturing", description: "RFQs, catalogs & distributor portals" },
-    { label: "B2B & professional services", href: "/industries/professional-services", description: "Long sales cycles, many buyers" },
-    { label: "Healthcare", href: "/industries/healthcare", description: "Patient booking & WCAG compliance" },
-    { label: "SaaS & technology", href: "/industries/technology", description: "Product-led growth & developer docs" },
-    { label: "Ecommerce & DTC", href: "/industries/ecommerce", description: "Shopify, headless & higher AOV" },
-    { label: "Education & training", href: "/industries/education", description: "Enrollment, LMS & accessible design" },
+    { label: "Manufacturing", href: "/industries/manufacturing", description: "Product catalogs & quote requests" },
+    { label: "Professional services", href: "/industries/professional-services", description: "Build trust and bring in inquiries" },
+    { label: "Healthcare", href: "/industries/healthcare", description: "Online booking & accessibility" },
+    { label: "Ecommerce", href: "/industries/ecommerce", description: "Stores built for speed & sales" },
 ];
 
 export default function Header() {
@@ -652,19 +631,14 @@ export default function Header() {
                                 className={megaPanelClass(openMega === "services")}
                             >
                                 <MegaPanel
-                                    eyebrow="What I Build"
                                     title="Services"
-                                    blurb="Custom builds on the right platform, tuned to perform."
+                                    blurb="A new site, or a better-performing version of the one you have."
                                     allHref="/services"
                                     allLabel="All services"
                                     onNavigate={() => setOpenMega(null)}
                                 >
-                                    <div className="grid grid-cols-3 gap-x-2">
-                                        {[
-                                            { label: "Development", items: DEV_SERVICES },
-                                            { label: "Platforms", items: PLATFORM_SERVICES },
-                                            { label: "Optimization", items: OPT_SERVICES },
-                                        ].map((group) => (
+                                    <div className="grid grid-cols-3 gap-x-8">
+                                        {SERVICE_GROUPS.map((group) => (
                                             <div key={group.label}>
                                                 <h3 className="px-2.5 pt-1.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-neutral-500">
                                                     {group.label}
@@ -715,7 +689,6 @@ export default function Header() {
                                 className={megaPanelClass(openMega === "industries")}
                             >
                                 <MegaPanel
-                                    eyebrow="Who It&apos;s For"
                                     title="Who I Work With"
                                     blurb="Small businesses, agency partners, and the industries I know best."
                                     allHref="/industries"
@@ -726,11 +699,11 @@ export default function Header() {
                                         { label: "Clients", items: AUDIENCE_LINKS },
                                         { label: "Industries", items: INDUSTRY_LINKS },
                                     ].map((group, gi) => (
-                                    <div key={group.label} className={gi > 0 ? "mt-2 border-t border-white/[0.06] pt-2" : ""}>
+                                    <div key={group.label} className={gi > 0 ? "mt-3 border-t border-white/[0.06] pt-3" : ""}>
                                     <h3 className="px-2.5 pt-1.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-neutral-500">
                                         {group.label}
                                     </h3>
-                                    <div className="grid grid-cols-3 gap-x-2">
+                                    <div className="grid grid-cols-2 gap-x-4 xl:grid-cols-4">
                                         {group.items.map((s) => (
                                             <MenuLink
                                                 key={s.href}
@@ -795,7 +768,6 @@ export default function Header() {
 // page and the one call-to-action button.
 
 function MegaPanel({
-    eyebrow,
     title,
     blurb,
     allHref,
@@ -803,7 +775,6 @@ function MegaPanel({
     onNavigate,
     children,
 }: {
-    eyebrow: string;
     title: string;
     blurb: string;
     allHref: string;
@@ -813,10 +784,9 @@ function MegaPanel({
 }) {
     return (
         <div className="w-full border-b border-neutral-800 bg-surface shadow-[0_30px_60px_-20px_rgba(15,33,56,0.16)]">
-            <div className="mx-auto grid max-w-375 grid-cols-[240px_1fr] gap-8 px-6 sm:px-10 md:px-14 lg:px-20">
+            <div className="mx-auto grid max-w-375 grid-cols-[240px_1fr] gap-6 px-6 sm:px-10 md:px-14 lg:px-20">
                 <div className="flex flex-col border-r border-neutral-800 py-7 pr-8">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-neutral-500">{eyebrow}</p>
-                    <p className="mt-1.5 text-lg font-semibold text-white">{title}</p>
+                    <p className="text-lg font-semibold text-white">{title}</p>
                     <p className="mt-2 text-[13px] leading-relaxed text-neutral-400">{blurb}</p>
                     <Link
                         href={allHref}
@@ -826,23 +796,16 @@ function MegaPanel({
                         {allLabel} <span aria-hidden>→</span>
                     </Link>
                 </div>
-                <div className="py-5">{children}</div>
+                <div className="py-6">{children}</div>
             </div>
             <div className="border-t border-neutral-800/70 bg-surface-raised">
-                <div className="mx-auto flex max-w-375 items-center justify-between px-6 py-2.5 sm:px-10 md:px-14 lg:px-20">
+                <div className="mx-auto max-w-375 px-6 py-2 sm:px-10 md:px-14 lg:px-20">
                     <Link
                         href="/cincinnati-web-developer"
                         onClick={onNavigate}
                         className="text-[12px] text-neutral-500 hover:text-neutral-200 transition-colors duration-200 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                     >
                         Based in Cincinnati · Serving clients nationwide
-                    </Link>
-                    <Link
-                        href="/contact"
-                        onClick={onNavigate}
-                        className="btn btn-primary btn-sm"
-                    >
-                        Let&apos;s Talk
                     </Link>
                 </div>
             </div>
@@ -868,7 +831,7 @@ function MenuLink({
             href={href}
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
-            className={`group/item relative block rounded-md py-1.5 pl-3.5 pr-2.5 transition-colors duration-150
+            className={`group/item relative block rounded-md py-2.5 pl-3.5 pr-2.5 transition-colors duration-150
                 before:absolute before:left-1 before:top-2 before:bottom-2 before:w-0.5 before:rounded-full before:bg-white before:transition-all before:duration-200
                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
                 active
@@ -876,7 +839,7 @@ function MenuLink({
                     : "before:scale-y-0 before:opacity-0 hover:bg-white/[0.07] hover:before:scale-y-100 hover:before:opacity-70 focus-visible:bg-white/[0.07]"
             }`}
         >
-            <span className={`flex items-center gap-2 whitespace-nowrap text-[13px] font-medium ${active ? "text-white" : "text-neutral-200 group-hover/item:text-white"}`}>
+            <span className={`flex items-center gap-2 whitespace-nowrap text-[14px] font-medium ${active ? "text-white" : "text-neutral-200 group-hover/item:text-white"}`}>
                 {title}
                 {active ? (
                     <span className="ml-auto shrink-0 rounded-sm bg-white/10 px-1 py-px text-[8px] font-semibold uppercase tracking-wider text-neutral-300">
@@ -888,7 +851,7 @@ function MenuLink({
                     </span>
                 )}
             </span>
-            <span className={`mt-0.5 block truncate text-[12px] leading-snug ${active ? "text-neutral-400" : "text-neutral-500 group-hover/item:text-neutral-400"}`}>
+            <span className={`mt-0.5 block text-[13px] leading-snug ${active ? "text-neutral-400" : "text-neutral-500 group-hover/item:text-neutral-400"}`}>
                 {description}
             </span>
         </Link>

@@ -97,7 +97,7 @@ const faqSchema = {
       name: "How much does website performance optimization cost?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "It depends on what's causing the problems. A focused performance audit and implementation engagement typically runs $1,500–$5,000 for an existing site. Complex rebuilds required when the platform is the bottleneck are scoped separately. The conversation starts with a free performance audit to understand what's actually wrong.",
+        text: "It depends on what's causing the problems and the size of the site. A focused performance audit and implementation engagement on an existing site gets a fixed quote once the causes are known. Complex rebuilds required when the platform is the bottleneck are scoped separately. The conversation starts with a free performance audit to understand what's actually wrong.",
       },
     },
     {

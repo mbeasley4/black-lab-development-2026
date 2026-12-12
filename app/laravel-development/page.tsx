@@ -109,7 +109,7 @@ const faqs = [
   },
   {
     q: "How much does custom Laravel development cost?",
-    a: "Custom Laravel projects at Black Lab Development range from $5,000 for focused API builds and internal tools to $28,000+ for complex platforms with multiple integrations, queue-driven workflows, and custom admin interfaces. Pricing reflects actual scope and complexity.",
+    a: "It depends on the type of project and its scale. A focused API build or internal tool costs far less than a complex platform with multiple integrations, queue-driven workflows, and custom admin interfaces. Pricing reflects actual scope and complexity, and you get a fixed quote once the scope is clear.",
   },
 ];
 
@@ -539,12 +539,6 @@ export default function LaravelDevelopmentPage() {
               className="btn btn-secondary"
             >
               WordPress Development →
-            </Link>
-            <Link
-              href="/drupal-development"
-              className="btn btn-secondary"
-            >
-              Drupal Development →
             </Link>
             <Link
               href="/shopify-development"

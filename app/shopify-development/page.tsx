@@ -118,7 +118,7 @@ const faqs = [
   },
   {
     q: "How much does custom Shopify development cost?",
-    a: "Custom Shopify projects at Black Lab Development range from $4,000 for a focused custom theme build to $24,000+ for headless storefronts or builds with custom apps and multiple system integrations. Migrations and performance remediation sit in between depending on catalog size and how much cleanup the existing store needs. Pricing reflects actual scope — I quote after the audit, not before.",
+    a: "It depends on the type of project and its scale. A focused custom theme build costs far less than a headless storefront or a build with custom apps and multiple system integrations. Migrations and performance remediation depend on catalog size and how much cleanup the existing store needs. Pricing reflects actual scope — I quote after the audit, not before.",
   },
 ];
 
@@ -547,12 +547,6 @@ export default function ShopifyDevelopmentPage() {
               className="btn btn-secondary"
             >
               WordPress Development →
-            </Link>
-            <Link
-              href="/drupal-development"
-              className="btn btn-secondary"
-            >
-              Drupal Development →
             </Link>
             <Link
               href="/laravel-development"

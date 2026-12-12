@@ -35,11 +35,6 @@ const SERVICES = {
     label: "Custom Shopify development",
     description: "Theme builds, redesigns and store integrations.",
   },
-  drupal: {
-    href: "/drupal-development",
-    label: "Custom Drupal development",
-    description: "Builds, upgrades and migrations for Drupal sites.",
-  },
   laravel: {
     href: "/laravel-development",
     label: "Custom Laravel development",
@@ -73,20 +68,10 @@ const INDUSTRIES = {
     label: "Professional services website design",
     description: "Sites that build trust and bring in B2B enquiries.",
   },
-  education: {
-    href: "/industries/education",
-    label: "Education website design",
-    description: "Enrollment-focused, accessible sites for education and training.",
-  },
   ecommerce: {
     href: "/industries/ecommerce",
     label: "Ecommerce website development",
     description: "Stores built for speed, average order value and repeat sales.",
-  },
-  technology: {
-    href: "/industries/technology",
-    label: "SaaS & tech website development",
-    description: "Marketing sites and product front ends for tech companies.",
   },
 } satisfies Record<string, InternalLink>;
 
@@ -94,7 +79,7 @@ const INDUSTRIES = {
 const PLATFORM_LINKS: Record<string, InternalLink[]> = {
   wordpress: [SERVICES.wordpress, SERVICES.smallBusiness],
   shopify: [SERVICES.shopify, SERVICES.conversion],
-  drupal: [SERVICES.drupal, SERVICES.custom],
+  drupal: [SERVICES.custom],
   laravel: [SERVICES.laravel, SERVICES.custom],
   "custom next.js": [SERVICES.custom, SERVICES.performance],
   squarespace: [SERVICES.smallBusiness, SERVICES.performance],
@@ -109,8 +94,6 @@ const INDUSTRY_LINKS: Record<string, InternalLink> = {
   manufacturing: INDUSTRIES.manufacturing,
   "financial services": INDUSTRIES.professionalServices,
   associations: INDUSTRIES.professionalServices,
-  education: INDUSTRIES.education,
-  technology: INDUSTRIES.technology,
 };
 
 function dedupe(links: InternalLink[]): InternalLink[] {
@@ -136,7 +119,7 @@ export function getCaseStudyLinks(platform?: string | null, industry?: string | 
 const ARTICLE_RULES: [RegExp, InternalLink][] = [
   [/wordpress|wp ?engine|gutenberg/i, SERVICES.wordpress],
   [/shopify/i, SERVICES.shopify],
-  [/drupal/i, SERVICES.drupal],
+  [/drupal/i, SERVICES.custom],
   [/laravel/i, SERVICES.laravel],
   [/white.?label|agenc(y|ies)/i, SERVICES.whiteLabel],
   [/\bseo\b|core web vitals|page speed|performance|html|schema|search/i, SERVICES.performance],
@@ -166,6 +149,7 @@ export const FOOTER_LINK_GROUPS: { heading: string; links: { href: string; label
       { href: SERVICES.custom.href, label: "Custom Web Development" },
       { href: SERVICES.performance.href, label: "Core Web Vitals Optimization" },
       { href: SERVICES.conversion.href, label: "Conversion Rate Optimization" },
+      { href: "/services#website-maintenance", label: "Website Maintenance" },
       { href: "/cincinnati-web-developer", label: "Cincinnati Web Developer" },
     ],
   },
@@ -174,7 +158,6 @@ export const FOOTER_LINK_GROUPS: { heading: string; links: { href: string; label
     links: [
       { href: SERVICES.wordpress.href, label: "WordPress Development" },
       { href: SERVICES.shopify.href, label: "Shopify Development" },
-      { href: SERVICES.drupal.href, label: "Drupal Development" },
       { href: SERVICES.laravel.href, label: "Laravel Development" },
     ],
   },
@@ -185,8 +168,6 @@ export const FOOTER_LINK_GROUPS: { heading: string; links: { href: string; label
       { href: INDUSTRIES.healthcare.href, label: "Healthcare" },
       { href: INDUSTRIES.professionalServices.href, label: "Professional Services" },
       { href: INDUSTRIES.ecommerce.href, label: "Ecommerce" },
-      { href: INDUSTRIES.technology.href, label: "SaaS & Technology" },
-      { href: INDUSTRIES.education.href, label: "Education" },
     ],
   },
   {

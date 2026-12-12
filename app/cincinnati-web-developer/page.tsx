@@ -98,7 +98,7 @@ const faqSchema = {
       name: "How much does a website cost for a Cincinnati business?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Engagements vary based on scope, but most Cincinnati small business website projects run from $4,000–$15,000+ depending on complexity, custom functionality, and ongoing support needs. I scope accurately upfront so there are no surprises. The conversation starts with a discovery call.",
+        text: "It depends on the type of project and its scale: page count, custom functionality, integrations, and ongoing support needs all change the number. I scope accurately upfront and give you a fixed quote, so there are no surprises. The conversation starts with a discovery call.",
       },
     },
   ],
@@ -165,7 +165,7 @@ const faqs = [
   },
   {
     q: "How much does a website cost for a Cincinnati business?",
-    a: "Engagements vary based on scope, but most Cincinnati small business website projects run from $4,000–$15,000+ depending on complexity, custom functionality, and ongoing support needs. I scope accurately upfront so there are no surprises. The conversation starts with a discovery call.",
+    a: "It depends on the type of project and its scale: page count, custom functionality, integrations, and ongoing support needs all change the number. I scope accurately upfront and give you a fixed quote, so there are no surprises. The conversation starts with a discovery call.",
   },
 ];
 

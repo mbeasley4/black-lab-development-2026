@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   description:
     "Education website design for schools, training providers and EdTech companies: enrollment-focused pages, LMS integrations and accessible design.",
   alternates: { canonical: "/industries/education" },
+  // Retired from navigation and search: no named case study behind it yet.
+  robots: { index: false, follow: true },
   openGraph: {
     title: "Education & EdTech Website Design | Black Lab Dev",
     description:

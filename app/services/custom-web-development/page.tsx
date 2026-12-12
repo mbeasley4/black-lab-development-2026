@@ -115,7 +115,7 @@ const faqSchema = {
       name: "How much does custom web development cost?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Custom web development projects at Black Lab Development range from $6,000 for focused rebuilds to $30,000+ for complex platforms with custom integrations, multiple audience types, and extensive content systems. Every engagement starts with a technical review of your current setup — scope and pricing reflect what you actually need, not a standard package.",
+        text: "It depends on the type of project and its scale. A focused rebuild costs far less than a complex platform with custom integrations, multiple audience types, and extensive content systems. Every engagement starts with a technical review of your current setup — scope and pricing reflect what you actually need, not a standard package.",
       },
     },
     {

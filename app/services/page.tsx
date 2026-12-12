@@ -8,7 +8,7 @@ import { DEFAULT_OG_IMAGE } from "@/app/lib/og";
 import FounderByline from "@/components/FounderByline";
 import SelectedWork from "@/components/SelectedWork";
 import ArticleCallout from "@/components/ArticleCallout";
-import { AppWindow, ChartColumn, Database, Network, Workflow, type LucideIcon } from "lucide-react";
+import { AppWindow, ChartColumn, Database, Gauge, Network, PencilLine, RefreshCw, ShieldCheck, Workflow, type LucideIcon } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Web Design & Development Services",
@@ -44,7 +44,7 @@ const serviceListSchema = {
   "@type": "ItemList",
   name: "Web Design & Development Services",
   description: "Professional website design, development, and optimization services — for small businesses and as a white-label partner for agencies.",
-  numberOfItems: 5,
+  numberOfItems: 6,
   itemListElement: [
     {
       "@type": "ListItem",
@@ -103,6 +103,18 @@ const serviceListSchema = {
         url: "https://blacklabdev.com/services",
         description:
           "Deep-dive audits of existing systems — surfaces the real problems and tells you plainly what to fix, what to leave alone, and what's quietly on fire.",
+        provider: { "@type": "Organization", "@id": "https://blacklabdev.com/#business" },
+      },
+    },
+    {
+      "@type": "ListItem",
+      position: 6,
+      item: {
+        "@type": "Service",
+        name: "Website Maintenance",
+        url: "https://blacklabdev.com/services#website-maintenance",
+        description:
+          "Monthly website maintenance: updates, backups, security monitoring, and small changes handled by the developer who built the site.",
         provider: { "@type": "Organization", "@id": "https://blacklabdev.com/#business" },
       },
     },
@@ -213,6 +225,29 @@ const integrationServices: { title: string; body: string; icon: LucideIcon; href
   },
 ];
 
+const maintenanceItems: { title: string; body: string; icon: LucideIcon }[] = [
+  {
+    title: "Updates",
+    icon: RefreshCw,
+    body: "Software, plugin, and theme updates applied and checked, so nothing breaks quietly.",
+  },
+  {
+    title: "Backups & Security",
+    icon: ShieldCheck,
+    body: "Regular backups and monitoring, and a fix if something goes wrong.",
+  },
+  {
+    title: "Small Changes",
+    icon: PencilLine,
+    body: "New photos, hours, staff, or a landing page. Send it over and it gets done.",
+  },
+  {
+    title: "Speed & Search Checks",
+    icon: Gauge,
+    body: "Load times and search health are watched so they don't slip after launch.",
+  },
+];
+
 export default function ServicesPage() {
   return (
     <>
@@ -223,10 +258,10 @@ export default function ServicesPage() {
         label="Services"
         title="Web Design & Development Services That Hold Up"
         titleHighlight="That Hold Up"
-        description="I build things that hold up in production, under real traffic, with real users — not just in a polished walkthrough. Senior-led, hands-on, and allergic to solutions that look great until they don't."
+        description="New websites, redesigns, and fixes for sites that are slow or not bringing in leads. I do the work myself, and I'll recommend the smallest project that solves the problem."
         backgroundImage="/images/services-hero-bg.jpg"
         imagePosition="48% 50%"
-        badges={["No templates", "No offshore handoffs", "No 40-slide decks"]}
+        badges={["No templates", "No handoffs", "Fixed quotes"]}
       />
 
       {/* ================= AUDIENCE SERVICE LINES ================= */}
@@ -391,6 +426,54 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+      {/* ================= WEBSITE MAINTENANCE ================= */}
+      <section
+        id="website-maintenance"
+        aria-labelledby="maintenance-heading"
+        className="scroll-mt-24 border-t border-neutral-800 bg-surface-raised/50 py-16 md:py-20"
+      >
+        <div className="mx-auto max-w-375 px-6 sm:px-10 md:px-14 lg:px-20">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:items-end">
+            <div>
+              <span className="eyebrow inline-block mb-3 text-xs tracking-[0.2em] uppercase text-neutral-400 font-semibold">
+                After Launch
+              </span>
+              <h2 id="maintenance-heading" className="text-3xl md:text-5xl font-bold tracking-tight text-white">
+                Website Maintenance
+              </h2>
+            </div>
+            <p className="leading-relaxed text-neutral-400">
+              A website needs looking after once it&apos;s live. With monthly maintenance, the person who built
+              your site keeps it updated, backed up, and working, and makes the small changes as they come up.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {maintenanceItems.map(({ title, body, icon: Icon }) => (
+              <div key={title} className="flex flex-col rounded-xl border border-neutral-800 bg-neutral-900/50 p-7">
+                <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg bg-[#a8b522] text-[#0f2138]" aria-hidden="true">
+                  <Icon className="h-5 w-5" strokeWidth={1.75} />
+                </span>
+                <h3 className="mb-2 text-lg font-bold text-white">{title}</h3>
+                <p className="text-sm leading-relaxed text-neutral-400">{body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm text-neutral-400">
+              Maintenance is scoped to your site and quoted after a short conversation.
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-neutral-300 transition-colors duration-200"
+            >
+              Ask about maintenance <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ================= INTEGRATION & VISIBILITY ================= */}
       <section
         id="business-systems-integration"

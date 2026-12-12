@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   description:
     "SaaS and technology website development: product-led marketing sites, integrations and conversion architecture that turn traffic into signups.",
   alternates: { canonical: "/industries/technology" },
+  // Retired from navigation and search: no named case study behind it yet.
+  robots: { index: false, follow: true },
   openGraph: {
     title: "SaaS & Tech Website Development | Black Lab Dev",
     description:

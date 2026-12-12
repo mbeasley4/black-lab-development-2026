@@ -13,7 +13,7 @@ export const revalidate = 3600;
 
 const PAGE_TITLE = "Web Design & Development Portfolio";
 const PAGE_DESCRIPTION =
-  "Web design and development work from Cincinnati's Black Lab Development: custom WordPress, Next.js and Shopify builds for B2B, healthcare and local brands.";
+  "Web design and development work from Cincinnati's Black Lab Development: custom WordPress, Next.js and Shopify builds for small businesses, healthcare providers and manufacturers.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -81,9 +81,7 @@ const industryLinks = [
   { href: "/industries/manufacturing", label: "Manufacturing" },
   { href: "/industries/healthcare", label: "Healthcare" },
   { href: "/industries/professional-services", label: "Professional Services" },
-  { href: "/industries/education", label: "Education" },
   { href: "/industries/ecommerce", label: "Ecommerce" },
-  { href: "/industries/technology", label: "Technology" },
 ];
 
 const platformCounts = projects.reduce<Record<string, number>>((acc, p) => {
@@ -152,7 +150,7 @@ export default function CaseStudiesPage() {
         </h1>
 
         <p className="text-lg md:text-xl text-neutral-300 leading-relaxed mb-8">
-          If a website doesn&apos;t generate leads, bookings, or pipeline — it&apos;s not doing its job. Here&apos;s what building it right actually produces.
+          If a website doesn&apos;t generate leads, bookings, or sales — it&apos;s not doing its job. Here&apos;s what building it right actually produces.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4">
@@ -190,7 +188,7 @@ export default function CaseStudiesPage() {
               <span className="text-neutral-500">Still Supporting Every One.</span>
             </h2>
             <p className="text-lg text-neutral-400 leading-relaxed">
-              15+ years building and maintaining production websites for manufacturers, healthcare providers, restaurants, and B2B platforms — on WordPress, Shopify, and custom Next.js builds.
+              15+ years building and maintaining production websites for manufacturers, healthcare providers, restaurants, and professional firms — on WordPress, Shopify, and custom Next.js builds.
             </p>
             <nav aria-label="Work by industry" className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
               <span className="text-neutral-400">By industry:</span>

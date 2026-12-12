@@ -10,21 +10,21 @@ import FounderByline from "@/components/FounderByline";
 import SelectedWork from "@/components/SelectedWork";
 
 export const metadata: Metadata = {
-  title: "B2B & Professional Services Website Design",
+  title: "Professional Services Website Design",
   description:
-    "Web development for consultancies, financial firms, and service businesses — high-trust sites built for complex sales cycles and pipeline-driven growth.",
+    "Website design for consultancies, financial firms, and service businesses — sites that build trust, explain what you do, and bring in inquiries.",
   alternates: { canonical: "/industries/professional-services" },
   openGraph: {
-    title: "B2B & Professional Services Website Design | Black Lab Dev",
+    title: "Professional Services Website Design | Black Lab Dev",
     description:
-      "Web development for consultancies, financial firms, and service businesses — high-trust sites built for complex sales cycles and pipeline-driven growth.",
+      "Website design for consultancies, financial firms, and service businesses — sites that build trust, explain what you do, and bring in inquiries.",
     url: "/industries/professional-services",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
-    title: "B2B & Professional Services Website Design | Black Lab Dev",
+    title: "Professional Services Website Design | Black Lab Dev",
     description:
-      "Web development for consultancies, financial firms, and service businesses — high-trust sites built for complex sales cycles and pipeline-driven growth.",
+      "Website design for consultancies, financial firms, and service businesses — sites that build trust, explain what you do, and bring in inquiries.",
     images: [DEFAULT_OG_IMAGE.url],
   },
 };
@@ -42,10 +42,10 @@ const breadcrumbSchema = {
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "B2B & Professional Services Web Design",
+  name: "Professional Services Web Design",
   serviceType: "Web Design and Development",
   description:
-    "Web development for consultancies, financial firms, and service businesses — high-trust sites built for complex sales cycles and pipeline-driven growth.",
+    "Website design for consultancies, financial firms, and service businesses — sites that build trust, explain what you do, and bring in inquiries.",
   areaServed: ["Cincinnati, OH", "United States"],
   provider: {
     "@type": "Organization",
@@ -117,7 +117,7 @@ const deliverables = [
     description: "Positioning, social proof, and content hierarchy that builds credibility with technical evaluators, executive stakeholders, and procurement — simultaneously.",
   },
   {
-    title: "Lead Generation & Pipeline CTAs",
+    title: "Lead Generation & Contact Flows",
     description: "Contact flows, audit offers, and consultation booking designed around your sales cycle — not generic lead forms.",
   },
   {
@@ -126,7 +126,7 @@ const deliverables = [
   },
   {
     title: "CRM Integration",
-    description: "Form-to-CRM connections with HubSpot, Salesforce, or Pipedrive — so leads land in your pipeline, not a spreadsheet.",
+    description: "Form-to-CRM connections with HubSpot, Salesforce, or Pipedrive — so leads land in your CRM, not a spreadsheet.",
   },
   {
     title: "B2B SEO",
@@ -155,13 +155,13 @@ export default function ProfessionalServicesIndustryPage() {
       <JsonLd data={[breadcrumbSchema, serviceSchema, faqSchema]} />
 
       <PageHero
-        label="B2B & Professional Services"
-        title="B2B Website Design for Complex Sales Cycles"
-        titleHighlight="for Complex Sales Cycles"
-        description="B2B buyers don't convert on first visit. They evaluate, compare, and bring in stakeholders before a decision is made. Your website needs to build trust at each stage — not just look professional."
+        label="Professional Services"
+        title="Professional Services Website Design That Earns Trust"
+        titleHighlight="That Earns Trust"
+        description="Clients rarely hire a firm on the first visit. They compare, come back, and bring in other decision-makers. Your website has to build trust each time — not just look professional."
         backgroundImage="/images/industries-professional-services-hero-bg.jpg"
         imagePosition="75% 45%"
-        badges={["Multi-stakeholder trust", "Pipeline generation", "CRM integration"]}
+        badges={["Builds trust", "Brings in inquiries", "Connects to your CRM"]}
       />
 
       <QuickAnswerBlock
@@ -174,7 +174,7 @@ export default function ProfessionalServicesIndustryPage() {
         <div className="mx-auto max-w-375 px-6 sm:px-10 md:px-14 lg:px-20">
           <div className="mb-12">
             <span className="eyebrow inline-block mb-3 text-xs tracking-[0.2em] uppercase text-neutral-400 font-semibold">What I Build</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-white">Built for Long-Cycle B2B Sales</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-white">Built for Decisions That Take Time</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {deliverables.map((item) => (
@@ -193,7 +193,7 @@ export default function ProfessionalServicesIndustryPage() {
         <div className="mx-auto max-w-375 px-6 sm:px-10 md:px-14 lg:px-20">
           <div className="mb-12">
             <span className="eyebrow inline-block mb-3 text-xs tracking-[0.2em] uppercase text-neutral-400 font-semibold">Client Proof</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-white">B2B & Professional Services Clients</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-white">Professional Services Clients</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {clients.map((c) => (
@@ -236,7 +236,7 @@ export default function ProfessionalServicesIndustryPage() {
 
       <PageClose
         title="Turn Your Website Into a Sales Asset"
-        body="Clearer positioning, stronger trust signals, and a site that generates pipeline."
+        body="A clearer message, stronger proof, and a site that brings in inquiries."
         secondaryHref="/services/small-business-website-design"
         secondaryLabel="Website Design Services"
       />

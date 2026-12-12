@@ -1,16 +1,13 @@
 import Link from "next/link";
 import {
     ShoppingCart,
-    GraduationCap,
     Factory,
     Stethoscope,
     Building2,
-    Cpu,
 } from "lucide-react";
-import { Url } from "next/dist/shared/lib/router/router";
 
 type ThemeColor = "volt" | "blue";
-type Icon = typeof ShoppingCart | typeof GraduationCap | typeof Factory | typeof Stethoscope | typeof Building2 | typeof Cpu;
+type Icon = typeof ShoppingCart | typeof Factory | typeof Stethoscope | typeof Building2;
 
 type Industry = {
   title: string;
@@ -22,28 +19,12 @@ type Industry = {
 
 const industries: Industry[] = [
     {
-        title: "Technology & SaaS",
-        description:
-            "Scalable platforms, marketing sites, and custom tools built for fast-moving product teams and startups.",
-        icon: Cpu,
-        href: "/industries/technology",
-        color: "volt",
-    },
-    {
         title: "E-Commerce & Retail",
         description:
             "High-conversion storefronts, custom integrations, and performance optimization for growing brands.",
         icon: ShoppingCart,
         href: "/industries/ecommerce",
         color: "blue",
-    },
-    {
-        title: "Education & Training",
-        description:
-            "User-friendly platforms, content-driven experiences, and systems designed for learning at scale.",
-        icon: GraduationCap,
-        href: "/industries/education",
-        color: "volt",
     },
     {
         title: "Manufacturing & Industrial",
@@ -113,7 +94,7 @@ export default function IndustriesWeServe() {
                 </div>
 
                 {/* Industries Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                     {industries.map((industry) => {
                         const colors = colorClasses[industry.color];
                         return (

@@ -112,7 +112,7 @@ const faqSchema = {
       name: "How is SEO fulfillment priced and scheduled?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Two shapes. Project work — a technical audit with a prioritized remediation plan, a Core Web Vitals sprint, or a migration — is quoted as a fixed partner-rate fee you mark up. Ongoing implementation runs as a monthly retainer, typically starting around $1,500/month for a defined block of engineering hours against your roadmap. Audits usually turn around in about a week; remediation sprints run 2–4 weeks depending on the codebase.",
+        text: "Two shapes. Project work — a technical audit with a prioritized remediation plan, a Core Web Vitals sprint, or a migration — is quoted as a fixed partner-rate fee you mark up. Ongoing implementation runs as a monthly retainer for a defined block of engineering hours against your roadmap, sized to the volume of work. Audits usually turn around in about a week; remediation sprints run 2–4 weeks depending on the codebase.",
       },
     },
     {

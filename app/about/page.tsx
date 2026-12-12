@@ -37,7 +37,7 @@ const personSchema = {
   name: "Michael Beasley",
   jobTitle: "Senior Web Developer & Founder",
   description:
-    "Michael Beasley is a Cincinnati-based senior web developer with 15+ years of experience building scalable, revenue-focused digital platforms for B2B and industrial companies. Founder of Black Lab Development.",
+    "Michael Beasley is a Cincinnati-based senior web developer with 15+ years of experience building fast, revenue-focused websites for small businesses and agency partners. Founder of Black Lab Development.",
   worksFor: {
     "@type": "Organization",
     "@id": "https://blacklabdev.com/#business",
@@ -66,9 +66,10 @@ const personSchema = {
       name: "Cincinnati",
     },
     description:
-      "Senior web developer specializing in B2B website design, conversion optimization, and digital platform architecture for manufacturing and industrial companies.",
+      "Senior web developer specializing in small business website design, white-label development for agencies, conversion optimization, and technical SEO.",
     skills: [
-      "B2B Website Design",
+      "Small Business Website Design",
+      "White-Label Web Development",
       "Conversion Rate Optimization",
       "Manufacturing Website Design",
       "Next.js",
@@ -83,7 +84,8 @@ const personSchema = {
     ],
   },
   knowsAbout: [
-    "B2B Website Design",
+    "Small Business Website Design",
+    "White-Label Web Development",
     "Web Development",
     "Conversion Optimization",
     "Manufacturing Websites",
@@ -92,7 +94,6 @@ const personSchema = {
     "Shopify",
     "Technical SEO",
     "Software Architecture",
-    "Pipeline Generation",
     "Lead Generation",
     "Cloudflare Configuration",
     "CDN and WAF Security",
@@ -117,7 +118,7 @@ const faqSchema = {
       name: "Who is Michael Beasley?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Michael Beasley is a senior web developer and founder of Black Lab Development, based in Cincinnati, Ohio. He has 15+ years of experience building B2B websites, manufacturing platforms, and revenue-focused digital infrastructure. He specializes in conversion architecture, technical SEO, and custom development in Next.js and WordPress for industrial and B2B companies.",
+        text: "Michael Beasley is a senior web developer and founder of Black Lab Development, based in Cincinnati, Ohio. He has 15+ years of experience building websites for small businesses, agencies, and national brands. He specializes in custom web design and development, conversion optimization, and technical SEO in Next.js, WordPress, and Shopify.",
       },
     },
     {
@@ -125,7 +126,7 @@ const faqSchema = {
       name: "What is Black Lab Development?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Black Lab Development is Michael Beasley's independent web development practice, based in Cincinnati, OH, focused on B2B website design and pipeline generation. Michael personally handles manufacturing website design, B2B conversion optimization, and custom web development for companies whose websites need to generate qualified leads and support complex buying decisions — no account managers, no bench of junior developers.",
+        text: "Black Lab Development is Michael Beasley's independent web development practice, based in Cincinnati, OH, focused on custom website design and development for small businesses and white-label work for agency partners. Michael personally handles every build, conversion optimization engagement, and technical SEO project — no account managers, no bench of junior developers.",
       },
     },
     {

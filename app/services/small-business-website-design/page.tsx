@@ -57,7 +57,7 @@ const faqSchema = {
       name: "How much does a small business website cost?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Most small business website projects at Black Lab Development start at $4,000 and run to about $12,000 depending on page count, custom functionality, and whether you need integrations like booking, payments, or a CRM. You get a fixed quote before anything starts — no hourly meter, no change-order surprises mid-build. If the scope you want doesn't fit your budget, I'll tell you that on the first call instead of quoting it and cutting corners later.",
+        text: "It depends on the type of project and its scale: page count, custom functionality, and whether you need integrations like booking, payments, or a CRM. You get a fixed quote before anything starts — no hourly meter, no change-order surprises mid-build. If the scope you want doesn't fit your budget, I'll tell you that on the first call instead of quoting it and cutting corners later.",
       },
     },
     {
@@ -200,7 +200,7 @@ const included = [
   { label: "Built with", value: "Next.js or custom WordPress" },
   { label: "Who writes the code", value: "Me — every line" },
   { label: "Typical timeline", value: "6–10 weeks" },
-  { label: "Starting investment", value: "$4,000+, fixed quote" },
+  { label: "Pricing", value: "Fixed quote, scoped to the project" },
   { label: "You can edit it", value: "Yes — CMS + walkthrough" },
   { label: "Who owns it", value: "You — code, domain, hosting" },
 ];

@@ -22,11 +22,11 @@ import JsonLd from "@/components/JsonLd";
 export const metadata: Metadata = {
   metadataBase: new URL("https://blacklabdev.com"),
   title: {
-    default: "Black Lab Development | B2B Website Design & Pipeline Generation",
+    default: "Black Lab Development | Web Design for Small Businesses & Agencies",
     template: "%s | Black Lab Dev",
   },
   description:
-    "B2B website design, conversion optimization, and manufacturing website development in Cincinnati, OH — built to generate pipeline, not just traffic.",
+    "Custom website design and development for small businesses and agencies. Fast, SEO-ready sites built directly by a senior web developer in Cincinnati.",
   openGraph: {
     type: "website",
     siteName: "Black Lab Development",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
         url: "/images/blacklabdev-og.png",
         width: 1200,
         height: 630,
-        alt: "Black Lab Development — B2B Website Design & Pipeline Generation",
+        alt: "Black Lab Development — Web Design for Small Businesses & Agencies",
       },
     ],
   },
