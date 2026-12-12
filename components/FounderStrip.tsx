@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const credentials = [
-  "60+ B2B & manufacturing sites built",
+  "60+ websites built for businesses & agencies",
   "15+ years in web development",
   "Core Web Vitals & technical SEO specialist",
 ];

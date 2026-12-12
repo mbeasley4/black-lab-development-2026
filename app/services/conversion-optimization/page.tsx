@@ -81,7 +81,7 @@ const faqSchema = {
       name: "How do you measure success in a conversion optimization engagement?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Success is measured in qualified leads and pipeline — not just raw conversion rate or traffic. Conversion tracking is set up before any changes go live, giving a clear before/after baseline. A/B tests run on headlines, CTAs, page layouts, and form designs to attribute specific lift to specific changes.",
+        text: "Success is measured in qualified leads and sales — not just raw conversion rate or traffic. Conversion tracking is set up before any changes go live, giving a clear before/after baseline. A/B tests run on headlines, CTAs, page layouts, and form designs to attribute specific lift to specific changes.",
       },
     },
     {
@@ -89,7 +89,7 @@ const faqSchema = {
       name: "How much does conversion optimization cost?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A focused conversion audit engagement runs $1,200–$2,800 and produces a prioritized findings report with specific recommendations. Full implementation — messaging rewrites, CTA redesigns, form rebuilds, and A/B testing setup — typically ranges from $2,500 to $7,000 depending on scope. Engagements start with the audit so you know what you're paying to fix before committing to the implementation.",
+        text: "It depends on the size of the site and how much needs to change. A focused conversion audit produces a prioritized findings report with specific recommendations. Full implementation — messaging rewrites, CTA redesigns, form rebuilds, and A/B testing setup — is quoted separately based on scope. Engagements start with the audit so you know what you're paying to fix before committing to the implementation.",
       },
     },
     {
@@ -97,7 +97,7 @@ const faqSchema = {
       name: "Who needs conversion optimization?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Any B2B company getting traffic but not generating qualified leads. The most common candidates are businesses spending on SEO or ads without proportional pipeline growth, companies whose sales team says leads are low-quality or poorly qualified, and organizations whose service pages get views but rarely produce inquiries. If you have traffic and no conversions, the problem is almost always conversion architecture — not traffic volume.",
+        text: "Any business getting traffic but not enough leads. The most common candidates are businesses spending on SEO or ads without a matching rise in leads, companies whose sales team says leads are low-quality or poorly qualified, and organizations whose service pages get views but rarely produce inquiries. If you have traffic and no conversions, the problem is almost always conversion architecture — not traffic volume.",
       },
     },
   ],
@@ -106,7 +106,7 @@ const faqSchema = {
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "B2B Website Conversion Optimization",
+  name: "Website Conversion Optimization",
   serviceType: "Conversion Rate Optimization",
   description:
     "Fix what's stopping your website from converting. Better structure, clearer messaging, and smarter CTAs — measured before and after with real data.",
@@ -132,7 +132,7 @@ const problems = [
     cause: "Positioning is too broad. Your site speaks to everyone so it resonates with no one. Buyers can't tell if you're the right fit.",
   },
   {
-    symptom: "Leads that don't convert to pipeline",
+    symptom: "Leads that don't turn into customers",
     cause: "Your CTAs are generating the wrong contacts. Form placement, copy, and friction are attracting tire-kickers instead of qualified buyers.",
   },
   {
@@ -207,10 +207,10 @@ export default function ConversionOptimizationPage() {
       <JsonLd data={[breadcrumbSchema, serviceSchema, faqSchema]} />
       <main className="w-full bg-black text-white">
       <PageHero
-        label="B2B Website Conversion Optimization"
+        label="Website Conversion Optimization"
         title="Website Conversion Optimization That Turns Visitors Into Leads"
         titleHighlight="That Turns Visitors Into Leads"
-        description="I find the exact reasons your B2B website isn't turning visitors into qualified leads, then fix them systematically — with data, not guesswork."
+        description="I find the exact reasons your website isn't turning visitors into leads, then fix them one by one — with data, not guesswork."
         backgroundImage="/images/services-conversion-optimization-hero-bg.jpg"
         imagePosition="88% 50%"
         badges={["Audit-first approach", "Measured before & after", "No vanity metrics"]}
@@ -233,7 +233,7 @@ export default function ConversionOptimizationPage() {
                 More Traffic Isn&apos;t Your Problem
               </h2>
               <p className="text-neutral-400 leading-relaxed mb-6">
-                Most B2B companies assume they have a traffic problem. They invest in more SEO, more ads, more content — and watch their cost-per-lead go up while lead quality stays flat.
+                Most businesses assume they have a traffic problem. They invest in more SEO, more ads, more content — and watch their cost-per-lead go up while lead quality stays flat.
               </p>
               <p className="text-neutral-400 leading-relaxed mb-6">
                 The real problem is usually a conversion problem. The buyers are arriving. They&apos;re spending time on the site. They&apos;re just not taking action — because nothing on the site is earning it.

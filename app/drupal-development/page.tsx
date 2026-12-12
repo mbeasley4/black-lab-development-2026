@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   description:
     "Custom Drupal development with clean architecture, performance-first builds, and structured content modeling — no contrib bloat, no shortcuts.",
   alternates: { canonical: "/drupal-development" },
+  // Retired from navigation and search: no client case study behind it yet.
+  robots: { index: false, follow: true },
   openGraph: {
     title: "Custom Drupal Development | Black Lab Dev",
     description:
@@ -108,7 +110,7 @@ const faqs = [
   },
   {
     q: "How much does custom Drupal development cost?",
-    a: "Custom Drupal projects at Black Lab Development range from $8,000 for focused rebuilds to $38,000+ for complex platforms with custom modules, multi-site architectures, and extensive content migrations. Pricing reflects actual scope — not a packaged tier.",
+    a: "It depends on the type of project and its scale. A focused rebuild costs far less than a complex platform with custom modules, multi-site architectures, and extensive content migrations. Pricing reflects actual scope — not a packaged tier.",
   },
 ];
 

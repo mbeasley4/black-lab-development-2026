@@ -11,19 +11,19 @@ import SelectedWork from "@/components/SelectedWork";
 export const metadata: Metadata = {
   title: "Web Design & Development by Industry",
   description:
-    "Industry-specific website development for manufacturing, B2B, and ecommerce brands — built for technical buyers and real business outcomes.",
+    "Website design and development for manufacturing, healthcare, ecommerce and professional services businesses, built directly by a senior web developer.",
   alternates: { canonical: "/industries" },
   openGraph: {
     title: "Web Design & Development by Industry | Black Lab Dev",
     description:
-      "Industry-specific website development for manufacturing, B2B, and ecommerce brands — built for technical buyers and real business outcomes.",
+      "Website design and development for manufacturing, healthcare, ecommerce and professional services businesses, built directly by a senior web developer.",
     url: "/industries",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     title: "Web Design & Development by Industry | Black Lab Dev",
     description:
-      "Industry-specific website development for manufacturing, B2B, and ecommerce brands — built for technical buyers and real business outcomes.",
+      "Website design and development for manufacturing, healthcare, ecommerce and professional services businesses, built directly by a senior web developer.",
     images: [DEFAULT_OG_IMAGE.url],
   },
 };
@@ -36,33 +36,13 @@ const industries = [
     description: (
       <>
         <p className="mb-4">
-          Healthcare platforms don't get the luxury of "move fast and break things."
-          When the system goes down or the data is wrong, real people are affected.
-          That weight shapes how this work gets done — carefully, with an eye on what
-          lasts, not just what ships.
+          Patients size up a practice by its website before they ever call. It has
+          to load fast, work for everyone who visits, and make booking easy.
+          I&apos;ve built and improved sites for a medical spa, a dermatology
+          practice and a metabolic testing clinic.
         </p>
         <p className="text-neutral-500 text-sm">
-          Regulated environments, legacy system integrations, custom CMS platforms,
-          and long-term technical stewardship — with the discipline the domain demands.
-        </p>
-      </>
-    ),
-  },
-  {
-    title: "SaaS & Technology Platforms",
-    href: "/industries/technology",
-    image: "/images/industries/saas.png",
-    description: (
-      <>
-        <p className="mb-4">
-          SaaS companies have a habit of building fast, then spending the next two years
-          paying the tab. Technical debt compounds quietly until it doesn't — and then
-          it's all anyone talks about. I help teams clean up what they've accumulated
-          and build systems that don't become anchors.
-        </p>
-        <p className="text-neutral-500 text-sm">
-          CRM integrations, analytics infrastructure, content systems, and architecture
-          that lets teams move fast without leaving a trail of wreckage.
+          Online booking, accessible design, local search and ongoing support.
         </p>
       </>
     ),
@@ -74,52 +54,51 @@ const industries = [
     description: (
       <>
         <p className="mb-4">
-          It's not unusual to find a manufacturer running world-class physical operations
-          on software that looks like it was built during the Clinton administration.
-          The gap between operational capability and digital infrastructure is a real
-          problem — and a solvable one, without blowing everything up to do it.
+          Plenty of manufacturers run first-rate operations behind a website that
+          hasn&apos;t changed in fifteen years. Buyers notice. I replace dated sites
+          with searchable product catalogs and a clear path to a quote request,
+          without losing the search rankings you already have.
         </p>
         <p className="text-neutral-500 text-sm">
-          Legacy modernization, workflow untangling, and systems that will still be
-          standing — and maintainable — long after the project is closed.
+          Product catalogs, quote requests, redirects that protect rankings, and
+          lead tracking.
         </p>
       </>
     ),
   },
   {
-    title: "E-commerce & Digital Products",
+    title: "Ecommerce",
     href: "/industries/ecommerce",
     image: "/images/industries/ecommerce.png",
     description: (
       <>
         <p className="mb-4">
-          In e-commerce, a slow page isn't a minor inconvenience — it's a sale you
-          didn't make. Every second of load time is a customer you lost to a competitor
+          In ecommerce, a slow page isn&apos;t a minor inconvenience — it&apos;s a sale you
+          didn&apos;t make. Every second of load time is a customer you lost to a competitor
           with a faster checkout. I fix the things that actually cost you money, with
           data to prove it.
         </p>
         <p className="text-neutral-500 text-sm">
-          WordPress, Shopify, headless builds, and performance tuning that holds up
-          under real traffic — not just a localhost demo.
+          Shopify and WooCommerce stores, redesigns, and speed work measured
+          against real sales numbers.
         </p>
       </>
     ),
   },
   {
-    title: "Internal Tools & Systems",
+    title: "Professional Services",
     href: "/industries/professional-services",
     image: "/images/industries/enterprise.png",
     description: (
       <>
         <p className="mb-4">
-          Internal tooling projects have a reputation for taking forever, costing twice
-          the budget, and delivering half the scope. I don't run that playbook. Incremental,
-          low-risk, and actually shipped — because a working system beats a perfect plan
-          that's still in review.
+          For a financial advisor, a consultancy or an association, the website is
+          the first test of credibility. It has to look established, explain what
+          you do in plain language, and make it easy to start a conversation.
         </p>
         <p className="text-neutral-500 text-sm">
-          Audits, stabilization, architectural guidance, and hands-on execution for
-          teams tired of consultants who hand off decks instead of working software.
+          Custom WordPress sites your team can update, built to earn trust and
+          bring in inquiries.
         </p>
       </>
     ),
@@ -130,10 +109,10 @@ const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "@id": "https://blacklabdev.com/industries#webpage",
-  name: "Web Development for B2B, Manufacturing & Ecommerce",
+  name: "Web Design & Development by Industry",
   url: "https://blacklabdev.com/industries",
   description:
-    "Industry-specific website development for manufacturing, B2B, and ecommerce brands — built for technical buyers and real business outcomes.",
+    "Website design and development for manufacturing, healthcare, ecommerce and professional services businesses, built directly by a senior web developer.",
   publisher: { "@type": "Organization", "@id": "https://blacklabdev.com/#business" },
   breadcrumb: {
     "@type": "BreadcrumbList",
@@ -149,14 +128,12 @@ const itemListSchema = {
   "@type": "ItemList",
   name: "Industries Served by Black Lab Development",
   url: "https://blacklabdev.com/industries",
-  numberOfItems: 6,
+  numberOfItems: 4,
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Manufacturing & Industrial", url: "https://blacklabdev.com/industries/manufacturing" },
     { "@type": "ListItem", position: 2, name: "B2B & Professional Services", url: "https://blacklabdev.com/industries/professional-services" },
     { "@type": "ListItem", position: 3, name: "Healthcare & Life Sciences", url: "https://blacklabdev.com/industries/healthcare" },
-    { "@type": "ListItem", position: 4, name: "SaaS & Technology", url: "https://blacklabdev.com/industries/technology" },
-    { "@type": "ListItem", position: 5, name: "Ecommerce & DTC", url: "https://blacklabdev.com/industries/ecommerce" },
-    { "@type": "ListItem", position: 6, name: "Education & Training", url: "https://blacklabdev.com/industries/education" },
+    { "@type": "ListItem", position: 4, name: "Ecommerce & DTC", url: "https://blacklabdev.com/industries/ecommerce" },
   ],
 };
 
@@ -169,10 +146,10 @@ export default function IndustriesPage() {
         label="Industries"
         title="Web Design and Development by Industry"
         titleHighlight="by Industry"
-        description="I've built and fixed websites across industries where performance and reliability aren't optional — regulated fields, high-traffic platforms, and systems nobody else wanted to touch."
+        description="I've built websites for manufacturers, clinics, online stores and professional firms. Here's what matters most in each."
         backgroundImage="/images/industries-hero-bg.jpg"
         imagePosition="85% 50%"
-        badges={["Regulated environments", "High-traffic systems", "Legacy nightmares survived"]}
+        badges={["Manufacturing", "Healthcare", "Ecommerce", "Professional services"]}
       />
 
       {/* ================= INDUSTRIES ================= */}
@@ -193,7 +170,7 @@ export default function IndustriesPage() {
           <div className="flex items-center gap-6 mb-6 md:mb-9">
             <div>
               <span className="inline-block mb-3 text-xs tracking-[0.5em] uppercase text-white font-mono">
-                // Industries
+                {"// Industries"}
               </span>
               <h2 className="text-3xl md:text-5xl font-bold text-white">
                 Industries Served
@@ -243,7 +220,7 @@ export default function IndustriesPage() {
                       href={industry.href}
                       className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-neutral-300 transition-colors duration-200"
                     >
-                      Explore this vertical
+                      Learn more
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
                       </svg>

@@ -12,19 +12,19 @@ import SelectedWork from "@/components/SelectedWork";
 export const metadata: Metadata = {
   title: "Ecommerce Website Development",
   description:
-    "Ecommerce and DTC web development — fast storefronts, Shopify and WooCommerce builds, and conversion optimization that closes more sales and increases AOV.",
+    "Ecommerce and DTC web development — fast storefronts, Shopify and WooCommerce builds, and conversion optimization that closes more sales and raises average order value.",
   alternates: { canonical: "/industries/ecommerce" },
   openGraph: {
     title: "Ecommerce Website Development | Black Lab Dev",
     description:
-      "Ecommerce and DTC web development — fast storefronts, Shopify and WooCommerce builds, and conversion optimization that closes more sales and increases AOV.",
+      "Ecommerce and DTC web development — fast storefronts, Shopify and WooCommerce builds, and conversion optimization that closes more sales and raises average order value.",
     url: "/industries/ecommerce",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     title: "Ecommerce Website Development | Black Lab Dev",
     description:
-      "Ecommerce and DTC web development — fast storefronts, Shopify and WooCommerce builds, and conversion optimization that closes more sales and increases AOV.",
+      "Ecommerce and DTC web development — fast storefronts, Shopify and WooCommerce builds, and conversion optimization that closes more sales and raises average order value.",
     images: [DEFAULT_OG_IMAGE.url],
   },
 };
@@ -45,7 +45,7 @@ const serviceSchema = {
   name: "Ecommerce & DTC Web Development",
   serviceType: "Web Development",
   description:
-    "Ecommerce and DTC web development — fast storefronts, Shopify and WooCommerce builds, and conversion optimization that closes more sales and increases AOV.",
+    "Ecommerce and DTC web development — fast storefronts, Shopify and WooCommerce builds, and conversion optimization that closes more sales and raises average order value.",
   areaServed: ["Cincinnati, OH", "United States"],
   provider: {
     "@type": "Organization",
@@ -117,7 +117,7 @@ const deliverables = [
     description: "Custom themes and storefronts built for performance and conversion — not off-the-shelf templates that look like every other store.",
   },
   {
-    title: "AOV & Conversion Optimization",
+    title: "Order Value & Conversion Optimization",
     description: "Product page, cart, and checkout improvements that increase what customers spend per order — tracked and measured from baseline.",
   },
   {
@@ -155,13 +155,13 @@ export default function EcommerceIndustryPage() {
       <JsonLd data={[breadcrumbSchema, serviceSchema, faqSchema]} />
 
       <PageHero
-        label="Ecommerce & DTC"
+        label="Ecommerce"
         title="Ecommerce Website Development for Faster, Higher-Converting Stores"
         titleHighlight="for Faster, Higher-Converting Stores"
-        description="A slow ecommerce page doesn't just frustrate visitors — it costs you sales in real time. Performance, conversion architecture, and checkout flow are revenue levers, not technical footnotes."
+        description="A slow store doesn't just frustrate visitors — it costs you sales in real time. Page speed, product pages, and checkout decide how much you sell."
         backgroundImage="/images/industries-ecommerce-hero-bg.jpg"
         imagePosition="58% 60%"
-        badges={["Shopify & WooCommerce", "AOV optimization", "Core Web Vitals"]}
+        badges={["Shopify & WooCommerce", "Bigger average orders", "Fast page loads"]}
       />
 
       <QuickAnswerBlock

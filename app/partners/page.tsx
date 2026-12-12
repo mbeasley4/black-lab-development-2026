@@ -115,7 +115,7 @@ const faqSchema = {
       name: "How is pricing structured for agency partners — reseller/wholesale or retail?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Partner pricing is wholesale: you get a fixed quote per project at a partner rate below my published direct rates, and you set your own client-facing price and keep the margin. Most partner builds are quoted as a flat project fee; ongoing work — SEO fulfillment, maintenance, iterative development — runs as a monthly retainer, typically starting around $1,500/month. Rush work is quoted separately rather than silently marked up. You invoice your client; I invoice you.",
+        text: "Partner pricing is wholesale: you get a fixed quote per project at a partner rate below my direct rates, and you set your own client-facing price and keep the margin. Most partner builds are quoted as a flat project fee; ongoing work — SEO fulfillment, maintenance, iterative development — runs as a monthly retainer sized to the work. Rush work is quoted separately rather than silently marked up. You invoice your client; I invoice you.",
       },
     },
   ],

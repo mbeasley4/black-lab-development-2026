@@ -90,9 +90,7 @@ test('industry pages load with correct titles', async ({ page }) => {
     { url: '/industries/manufacturing', name: /Manufacturing/i },
     { url: '/industries/ecommerce', name: /Ecommerce/i },
     { url: '/industries/healthcare', name: /Healthcare/i },
-    { url: '/industries/technology', name: /SaaS|Technology/i },
     { url: '/industries/professional-services', name: /Professional Services/i },
-    { url: '/industries/education', name: /Education/i },
   ];
 
   for (const industry of industries) {

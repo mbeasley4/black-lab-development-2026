@@ -61,7 +61,7 @@ const faqSchema = {
       name: "What's the typical investment for a project?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Custom website builds typically start at $4,000–$9,000. Conversion optimization and performance engagements start at $1,800–$4,000. Every project is scoped based on your goals, not a one-size-fits-all package. I'll provide a clear, fixed quote upfront.",
+        text: "It depends on the type of project and its scale — a new website, a redesign, and an optimization engagement are priced very differently. Every project is scoped around your goals, not a one-size-fits-all package, and you get a clear, fixed quote before any work starts.",
       },
     },
     {

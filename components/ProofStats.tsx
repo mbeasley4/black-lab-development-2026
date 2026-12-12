@@ -18,7 +18,7 @@ const logos = [
     { src: "/images/work/zerogravity-logo-ink.png", alt: "Zero Gravity Aesthetics" },
 ];
 
-function LogoSet() {
+function LogoSet() {    
     return (
         <div className="flex shrink-0 items-center gap-16 md:gap-20">
             {logos.map((logo) => (

@@ -59,9 +59,9 @@ export default function ContactPage() {
         label=" Contact Me"
         title="Contact a Senior Web Developer. Let's Talk About Your Project."
         titleHighlight="Let's Talk About Your Project."
-        description="If you're building new, modernizing, or reducing technical debt, I partner with you to create clean, scalable, lasting systems."
+        description="Tell me what isn't working with your website, or what you want to build. You'll hear back from me directly, the person who would do the work."
         backgroundImage="/images/contact-hero-bg.png"
-        badges={["Senior-led execution", "Production systems", "Direct collaboration"]}
+        badges={["Direct with the developer", "Fixed quotes", "Small businesses & agencies"]}
       />
 
       {/* ================= CONTENT + FORM ================= */}
@@ -72,7 +72,7 @@ export default function ContactPage() {
             <div className="flex items-center gap-6 mb-6">
               <div>
                 <span className="inline-block mb-3 text-xs tracking-[0.5em] uppercase text-white font-mono">
-                  // About
+                  {"// About"}
                 </span>
                 <h2 className="text-3xl md:text-5xl font-bold text-white">
                   Work Directly With a Senior Engineer
@@ -82,17 +82,16 @@ export default function ContactPage() {
             </div>
 
             <p className="text-neutral-400 leading-relaxed mb-6">
-              I've spent 15+ years building and supporting digital platforms that
-              operate at real scale — high-traffic, business-critical, and
-              unforgiving of lazy architecture. Every engagement is hands-on,
-              from system design to the last deploy.
+              I&apos;ve spent 15+ years building websites for small businesses,
+              agencies and national brands. Every project is hands-on, from the
+              first call through launch and the support that follows.
             </p>
 
             <p className="text-neutral-400 leading-relaxed mb-6">
-              You work directly with me — the person making the technical decisions,
+              You work directly with me — the person designing the site,
               writing the code, and accountable for the outcome. No project managers
               in the middle, no rotating junior team. Just clear communication and
-              solutions that fit your actual problem.
+              a site that fits your actual problem.
             </p>
 
             <h3 className="text-xl font-medium mb-4">
@@ -100,17 +99,17 @@ export default function ContactPage() {
             </h3>
 
             <ul className="space-y-3 text-neutral-400 mb-8 list-disc list-inside">
-              <li>Rebuilding or modernizing a high-traffic website</li>
-              <li>Improving performance, SEO, and conversion rates</li>
-              <li>Integrating CRMs, marketing automation, or third-party APIs</li>
-              <li>Connecting disconnected business systems, improving organizational reporting, or developing custom internal tools</li>
-              <li>Building custom software</li>
-              <li>Replacing unreliable vendors or legacy systems</li>
+              <li>A new website, or a redesign of one that looks dated</li>
+              <li>A site that&apos;s slow, hard to find on Google, or not bringing in leads</li>
+              <li>An agency that needs reliable white-label development</li>
+              <li>Connecting the website to a CRM, booking system or other business tools</li>
+              <li>Business systems and reports that don&apos;t talk to each other</li>
+              <li>A developer or agency who stopped responding</li>
             </ul>
 
             <p className="text-neutral-500 text-sm leading-relaxed">
               The focus is always on solving the right problem — not selling a
-              predefined solution.
+              package.
             </p>
           </div>
 
@@ -121,9 +120,9 @@ export default function ContactPage() {
             </h3>
 
             <p className="text-neutral-400 leading-relaxed mb-8">
-              Share a bit about your project, goals, or challenges. You'll hear
-              back directly to discuss next steps and determine whether there's
-              a good fit.
+              Share a bit about your project, goals, or challenges. You&apos;ll hear
+              back from me directly to talk through next steps and whether
+              it&apos;s a good fit.
             </p>
 
             <ContactForm />

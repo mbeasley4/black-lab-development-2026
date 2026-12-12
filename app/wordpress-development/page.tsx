@@ -465,12 +465,6 @@ export default function WordPressDevelopmentPage() {
               Website Performance →
             </Link>
             <Link
-              href="/drupal-development"
-              className="btn btn-secondary"
-            >
-              Drupal Development →
-            </Link>
-            <Link
               href="/shopify-development"
               className="btn btn-secondary"
             >

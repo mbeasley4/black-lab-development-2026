@@ -27,8 +27,8 @@ export default function Footer() {
                         </div>
                     </Link>
                     <p className="max-w-md text-sm leading-relaxed">
-                        A digital development studio focused on performance, clarity,
-                        and long-term maintainability.
+                        Custom websites for small businesses and agencies, built
+                        directly by a senior web developer in Cincinnati.
                     </p>
                 </div>
 

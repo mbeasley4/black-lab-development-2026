@@ -29,7 +29,6 @@ export const localBusinessSchema = {
     { "@type": "AdministrativeArea", name: "Ohio" },
     { "@type": "Country", name: "United States" },
   ],
-  priceRange: "$$",
   founder: {
     "@type": "Person",
     "@id": "https://blacklabdev.com/about#michael-beasley",
@@ -45,7 +44,7 @@ export const localBusinessSchema = {
     "Next.js development",
     "WordPress development",
     "Shopify development",
-    "B2B website design",
+    "Small business website design",
     "Conversion rate optimization",
     "Core Web Vitals optimization",
     "Technical SEO",
