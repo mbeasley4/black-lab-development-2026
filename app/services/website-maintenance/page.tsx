@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Gauge, PencilLine, RefreshCw, ShieldCheck, type LucideIcon } from "lucide-react";
+import { Bot, Gauge, MessageCircleQuestion, PencilLine, RefreshCw, Search, ShieldCheck, type LucideIcon } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import PageClose from "@/components/PageClose";
 import QuickAnswerBlock from "@/components/QuickAnswerBlock";
@@ -11,7 +11,7 @@ import SelectedWork from "@/components/SelectedWork";
 import { DEFAULT_OG_IMAGE } from "@/app/lib/og";
 
 const DESCRIPTION =
-  "Monthly website maintenance from the developer who knows your site: updates, backups, security monitoring, speed checks and small changes handled for you.";
+  "Monthly website maintenance from the developer who knows your site: updates, backups, security monitoring, speed checks and small changes handled for you, with ongoing SEO, AEO and GEO available.";
 
 export const metadata: Metadata = {
   title: "Website Maintenance & Support",
@@ -101,6 +101,14 @@ const faqSchema = {
     },
     {
       "@type": "Question",
+      name: "Can maintenance include SEO, AEO and GEO?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. Ongoing search work can be added to a maintenance plan: SEO for traditional rankings, AEO (answer engine optimization) so your content can be pulled into direct answers, and GEO (generative engine optimization) so AI search tools can read and cite your site. The goal is to get your site onto the first page organically, or keep it there. Nobody can honestly guarantee a ranking, so what you get is steady work and a plain report of what changed.",
+      },
+    },
+    {
+      "@type": "Question",
       name: "Who actually does the work?",
       acceptedAnswer: {
         "@type": "Answer",
@@ -138,6 +146,27 @@ const included: { title: string; body: string; icon: LucideIcon }[] = [
     title: "Speed & Search Checks",
     icon: Gauge,
     body: "Load times and search health are watched after launch, so the site you paid to make fast stays that way.",
+  },
+];
+
+const search: { title: string; label: string; body: string; icon: LucideIcon }[] = [
+  {
+    title: "SEO",
+    label: "Search engine optimization",
+    icon: Search,
+    body: "The fundamentals, kept up month after month: technical health, page titles and descriptions, internal links, local listings, and content aimed at what your customers actually search for.",
+  },
+  {
+    title: "AEO",
+    label: "Answer engine optimization",
+    icon: MessageCircleQuestion,
+    body: "Pages written to answer real questions clearly and up front, so search engines and voice assistants can lift the answer straight from your site instead of a competitor's.",
+  },
+  {
+    title: "GEO",
+    label: "Generative engine optimization",
+    icon: Bot,
+    body: "Content that AI search tools can crawl, understand and cite. Mostly that means clear structure, specifics and accuracy. No magic files, no tricks that stop working next quarter.",
   },
 ];
 
@@ -183,7 +212,7 @@ export default function WebsiteMaintenancePage() {
           titleHighlight="From the Developer Who Knows Your Site"
           description="A website needs looking after once it's live. I keep yours updated, backed up, fast and working, and handle the small changes as they come up."
           backgroundImage="/images/services-hero-bg.jpg"
-          badges={["Updates & backups", "Small changes handled", "Direct with the developer"]}
+          badges={["Updates & backups", "Small changes handled", "SEO, AEO & GEO available", "Direct with the developer"]}
         />
 
         <QuickAnswerBlock
@@ -263,6 +292,38 @@ export default function WebsiteMaintenancePage() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Search visibility add-on */}
+        <section id="search" className="py-20 border-b border-neutral-800">
+          <div className="mx-auto max-w-375 px-6 sm:px-10 md:px-14 lg:px-20">
+            <div className="max-w-2xl mb-14">
+              <span className="eyebrow inline-block mb-4 text-xs tracking-[0.2em] uppercase text-neutral-400 font-semibold">
+                Optional Add-On
+              </span>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
+                Staying Found: SEO, AEO &amp; GEO
+              </h2>
+              <p className="text-neutral-400 leading-relaxed">
+                A maintained site that nobody can find is just a very well-kept secret. I can add ongoing search work to your plan, aimed at getting your site onto the first page organically, or keeping it there, whether the person is asking Google or an AI assistant.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {search.map(({ title, label, body, icon: Icon }) => (
+                <div key={title} className="flex flex-col rounded-xl border border-neutral-800 bg-neutral-900/50 p-7">
+                  <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg bg-[#a8b522] text-[#0f2138]" aria-hidden="true">
+                    <Icon className="h-5 w-5" strokeWidth={1.75} />
+                  </span>
+                  <h3 className="text-lg font-bold text-white">{title}</h3>
+                  <p className="mb-3 text-xs uppercase tracking-wider text-neutral-400">{label}</p>
+                  <p className="text-sm leading-relaxed text-neutral-400">{body}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-10 max-w-3xl text-sm leading-relaxed text-neutral-400">
+              The honest part: nobody can guarantee a first-page ranking, and anyone who does is selling something. What I can promise is steady, unglamorous work and a plain report of what changed.
+            </p>
           </div>
         </section>
 
