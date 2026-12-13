@@ -218,7 +218,7 @@ export default async function ArticlesPage({
           <div className="flex items-center gap-6 mb-10 md:mb-20">
             <div>
               <span className="inline-block mb-3 text-xs tracking-[0.5em] uppercase text-white font-mono">
-                // Articles
+                {"// Articles"}
               </span>
               <h2 className="text-3xl md:text-5xl font-bold text-white">
                 All Articles

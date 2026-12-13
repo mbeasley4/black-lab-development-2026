@@ -36,7 +36,7 @@ const megaPanelClass = (open: boolean) =>
 const ANNOUNCEMENT = {
     badge: "Now booking",
     message: "New website projects & agency partnerships",
-    linkLabel: "Schedule a call",
+    linkLabel: "Let's talk",
     href: "/contact",
 };
 const MEGAMENU_DELAY = 150; // ms — open/close grace period
@@ -72,7 +72,7 @@ const SERVICES: ServiceCard[] = [
     },
     {
         title: "Website maintenance",
-        href: "/services#website-maintenance",
+        href: "/services/website-maintenance",
         description: "Updates, backups & small changes",
     },
 ];
@@ -102,6 +102,7 @@ const INDUSTRY_LINKS: { label: string; href: string; description: string }[] = [
     { label: "Professional services", href: "/industries/professional-services", description: "Build trust and bring in inquiries" },
     { label: "Healthcare", href: "/industries/healthcare", description: "Online booking & accessibility" },
     { label: "Ecommerce", href: "/industries/ecommerce", description: "Stores built for speed & sales" },
+    { label: "Education", href: "/industries/education", description: "School news & accessible reading" },
 ];
 
 export default function Header() {

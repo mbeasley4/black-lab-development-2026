@@ -14,8 +14,6 @@ export const metadata: Metadata = {
   description:
     "Education website design for schools, training providers and EdTech companies: enrollment-focused pages, LMS integrations and accessible design.",
   alternates: { canonical: "/industries/education" },
-  // Retired from navigation and search: no named case study behind it yet.
-  robots: { index: false, follow: true },
   openGraph: {
     title: "Education & EdTech Website Design | Black Lab Dev",
     description:
@@ -158,6 +156,22 @@ export default function EducationIndustryPage() {
         question="What does a good education or training website need?"
         answer="Education websites need to serve two goals: convert visitors into enrolled students and support the learning experience. That means outcomes-first program pages, frictionless enrollment flows, accessible markup (WCAG 2.1 AA), LMS integration, and content architecture that supports learning journeys. Black Lab Development builds education and EdTech websites for training organizations and platforms across the U.S."
       />
+
+      {/* Named project */}
+      <section className="py-16 border-b border-neutral-800/50 bg-neutral-950/50">
+        <div className="mx-auto max-w-375 px-6 sm:px-10 md:px-14 lg:px-20 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 lg:items-center">
+          <div className="max-w-3xl">
+            <span className="eyebrow inline-block mb-3 text-xs tracking-[0.2em] uppercase text-neutral-400 font-semibold">Recent Education Work</span>
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Buzzworthy, the News Site for Seven Hills School</h2>
+            <p className="text-neutral-400 leading-relaxed">
+              Seven Hills School wanted a dedicated home for its news: student achievements, faculty insights and school events, published often and read mostly on phones. I designed and built Buzzworthy with custom WordPress templates, stories organized by division, athletics and arts, and a mobile-first layout the communications team can publish to without a developer.
+            </p>
+          </div>
+          <Link href="/work/buzzworthy-seven-hills-news-site" className="btn btn-secondary">
+            Read the Case Study →
+          </Link>
+        </div>
+      </section>
 
       {/* What We Deliver */}
       <section className="py-20 border-b border-neutral-800/50">

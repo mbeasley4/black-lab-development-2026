@@ -11,7 +11,7 @@ test('has correct title and hero heading', async ({ page }) => {
 test('main navigation links are present', async ({ page }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Primary navigation' });
-  await expect(nav.getByRole('link', { name: 'What We Build' })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'What I Build' })).toBeVisible();
   await expect(nav.getByRole('link', { name: "Who It's For" })).toBeVisible();
   await expect(nav.getByRole('link', { name: 'My Work' })).toBeVisible();
   await expect(nav.getByRole('link', { name: 'Partners', exact: true })).toHaveCount(0);
@@ -25,9 +25,9 @@ test('"All articles" link navigates to articles', async ({ page }) => {
   await expect(page).toHaveURL(/\/articles/);
 });
 
-test('"Get in Touch" CTA navigates to contact page', async ({ page }) => {
+test('hero "Let\'s Talk" CTA navigates to contact page', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Get in Touch' }).click();
+  await page.getByRole('main').getByRole('link', { name: "Let's Talk" }).first().click();
   await expect(page).toHaveURL(/\/contact/);
 });
 
@@ -69,10 +69,10 @@ test('/services/manufacturing-website-design redirects to /partners', async ({ p
 
 // ─── Services & Industries ─────────────────────────────────────────────────────
 
-test('"What We Build" nav link navigates to services', async ({ page }) => {
+test('"What I Build" nav link navigates to services', async ({ page }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Primary navigation' });
-  await nav.getByRole('link', { name: 'What We Build' }).click();
+  await nav.getByRole('link', { name: 'What I Build' }).click();
   await expect(page).toHaveURL(/\/services/);
   await expect(page.getByRole('heading').first()).toBeVisible();
 });
@@ -91,6 +91,7 @@ test('industry pages load with correct titles', async ({ page }) => {
     { url: '/industries/ecommerce', name: /Ecommerce/i },
     { url: '/industries/healthcare', name: /Healthcare/i },
     { url: '/industries/professional-services', name: /Professional Services/i },
+    { url: '/industries/education', name: /Education/i },
   ];
 
   for (const industry of industries) {
@@ -105,6 +106,7 @@ test('industry pages load with correct titles', async ({ page }) => {
 test('service and partner pages load with correct titles', async ({ page }) => {
   const pages = [
     { url: '/services/small-business-website-design', name: /Small Business Website Design/i },
+    { url: '/services/website-maintenance', name: /Website Maintenance/i },
     { url: '/partners', name: /White-Label Web Development/i },
     { url: '/partners/white-label-web-development', name: /White-Label Web Development/i },
     { url: '/partners/seo-fulfillment', name: /Technical SEO Fulfillment/i },
@@ -154,6 +156,23 @@ test('contact page loads with a form or CTA', async ({ page }) => {
   await expect(contactForm.or(phoneLink).first()).toBeVisible();
 });
 
+test('site review link preselects the review option on the contact form', async ({ page }) => {
+  await page.goto('/contact?type=review');
+  await expect(page.getByRole('radio', { name: /Get a quick site review/i })).toBeChecked();
+  await expect(page.getByRole('button', { name: 'Request My Site Review' })).toBeVisible();
+  await expect(page.getByPlaceholder('Your website address')).toHaveAttribute('required', '');
+});
+
+test('retired pages stay out of search; education is indexable', async ({ page }) => {
+  for (const url of ['/drupal-development', '/industries/technology']) {
+    await page.goto(url);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  }
+  await page.goto('/industries/education');
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Read the Case Study/i })).toBeVisible();
+});
+
 // ─── Work / Case Studies Page ──────────────────────────────────────────────────
 
 test('case studies page loads and shows past work', async ({ page }) => {
@@ -169,7 +188,7 @@ test('footer contains nav links and contact info', async ({ page }) => {
   await page.goto('/');
   const footer = page.locator('footer');
   await expect(footer.getByRole('link', { name: 'Work', exact: true })).toBeVisible();
-  await expect(footer.getByRole('link', { name: 'Schedule a Call' })).toBeVisible();
+  await expect(footer.getByRole('link', { name: "Let's Talk" })).toBeVisible();
   await expect(footer).toContainText('513');
 });
 

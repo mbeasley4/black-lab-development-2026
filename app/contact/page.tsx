@@ -8,19 +8,19 @@ import { DEFAULT_OG_IMAGE } from "@/app/lib/og";
 export const metadata: Metadata = {
   title: "Contact a Cincinnati Web Developer",
   description:
-    "Talk to a senior web developer in Cincinnati about a new website, a redesign or an agency partnership. Schedule a call with Black Lab Development.",
+    "Talk to a senior web developer in Cincinnati about a new website, a redesign or an agency partnership. Get in touch with Black Lab Development.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact a Cincinnati Web Developer | Black Lab Dev",
     description:
-      "Talk to a senior web developer in Cincinnati about a new website, a redesign or an agency partnership. Schedule a call with Black Lab Development.",
+      "Talk to a senior web developer in Cincinnati about a new website, a redesign or an agency partnership. Get in touch with Black Lab Development.",
     url: "/contact",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     title: "Contact a Cincinnati Web Developer | Black Lab Dev",
     description:
-      "Talk to a senior web developer in Cincinnati about a new website, a redesign or an agency partnership. Schedule a call with Black Lab Development.",
+      "Talk to a senior web developer in Cincinnati about a new website, a redesign or an agency partnership. Get in touch with Black Lab Development.",
     images: [DEFAULT_OG_IMAGE.url],
   },
 };
@@ -49,7 +49,14 @@ const localBusinessSchema = {
   ],
 };
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ type?: string }>;
+}) {
+  const { type } = await searchParams;
+  const defaultType = type === "review" ? "review" : "project";
+
   return (
     <>
       <JsonLd data={localBusinessSchema} />
@@ -109,12 +116,25 @@ export default function ContactPage() {
 
             <p className="text-neutral-500 text-sm leading-relaxed">
               The focus is always on solving the right problem — not selling a
-              package.
+              package. If the honest answer is &ldquo;you don&apos;t need me for
+              that,&rdquo; you&apos;ll get that answer.
             </p>
+
+            <div id="site-review" className="mt-10 scroll-mt-32 rounded-2xl border border-neutral-800 bg-white/[0.03] p-6">
+              <h3 className="text-xl font-medium mb-3">
+                Not Ready for a Call? Get a Quick Site Review.
+              </h3>
+              <p className="text-neutral-400 leading-relaxed">
+                Send me your website address and I&apos;ll reply by email with the
+                first few things I&apos;d fix and why. It&apos;s free, it&apos;s short, and
+                nobody will make you sit through a slide deck. Choose
+                &ldquo;Get a quick site review&rdquo; in the form.
+              </p>
+            </div>
           </div>
 
           {/* Contact Form */}
-          <div className="rounded-2xl border border-neutral-800 bg-neutral-950 p-8 lg:p-10">
+          <div id="contact-form" className="scroll-mt-32 rounded-2xl border border-neutral-800 bg-neutral-950 p-8 lg:p-10">
             <h3 className="text-2xl font-medium mb-6">
               Start the Conversation
             </h3>
@@ -122,10 +142,11 @@ export default function ContactPage() {
             <p className="text-neutral-400 leading-relaxed mb-8">
               Share a bit about your project, goals, or challenges. You&apos;ll hear
               back from me directly to talk through next steps and whether
-              it&apos;s a good fit.
+              it&apos;s a good fit. No sales team will follow up, mostly because
+              there isn&apos;t one.
             </p>
 
-            <ContactForm />
+            <ContactForm defaultType={defaultType} />
           </div>
         </div>
       </section>
@@ -134,6 +155,7 @@ export default function ContactPage() {
       <section className="relative overflow-hidden border-t border-neutral-900">
         {/* ================= CLOSE ================= */}
         <PageClose
+          reviewLink={false}
           title="Not Ready to Talk Yet?"
           body="Look through the work and services first, then reach out when you're ready."
           primaryHref="/work"

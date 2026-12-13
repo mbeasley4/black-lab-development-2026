@@ -121,7 +121,7 @@ export default function Home() {
 
           title="Let's Talk About Your Website"
 
-          body="Tell me what isn't working, and I'll show you what it would take to fix it."
+          body="Tell me what isn't working. I'll tell you what it would take to fix, and whether it's worth fixing."
 
           secondaryHref="/work"
 

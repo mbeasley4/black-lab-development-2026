@@ -432,6 +432,7 @@ export default function PartnersPage() {
       <FounderByline />
 
       <PageClose
+          reviewLink={false}
         title="Let's Talk About Partnering"
         body="Send me the project you're trying to staff. NDA first if you need one."
         secondaryHref="/work"

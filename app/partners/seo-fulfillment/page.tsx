@@ -344,6 +344,7 @@ export default function SeoFulfillmentPage() {
       <FounderByline />
 
       <PageClose
+          reviewLink={false}
         title="Send Me the Audit Nobody Has Implemented"
         body="I'll scope what it takes to ship it, at a partner rate you can mark up."
         secondaryHref="/partners"

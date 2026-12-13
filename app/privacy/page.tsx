@@ -81,7 +81,11 @@ export default function PrivacyPolicyPage() {
         <h3>Information you provide directly</h3>
         <p>
           When you submit the contact form on this Site, we collect the information you enter: your
-          name, email address, and message. That submission is sent to us by email (via our
+          name, email address, website address (if you give one), and message. The form also
+          attaches the pages you viewed on the Site during that visit and the site you arrived from,
+          so we know what you were looking at when you wrote. That list is held in your browser's
+          memory only, is not stored in a cookie, and is sent to us only if you submit the form.
+          That submission is sent to us by email (via our
           transactional email provider, Resend) so we can respond to your inquiry. We also run your
           submission through Cloudflare Turnstile, a privacy-focused bot-detection check, to filter
           spam before it reaches us — Turnstile does not require you to solve a CAPTCHA and does not

@@ -58,7 +58,7 @@ export default function CoreServices() {
                         <span className="text-neutral-500">Because It Is</span>
                     </h2>
                     <p className="text-lg text-neutral-400 max-w-xl">
-                        This isn&apos;t a traditional agency model.
+                        This isn&apos;t a traditional agency model. There&apos;s no one here to hand you off to.
                     </p>
                 </div>
 

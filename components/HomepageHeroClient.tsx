@@ -271,7 +271,7 @@ const HomepageHeroClient = () => {
                   href="/contact"
                   className="btn btn-primary group"
                 >
-                  <span className="relative">Schedule a Call</span>
+                  <span className="relative">Let&apos;s Talk</span>
                   <svg className="relative w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                   </svg>
