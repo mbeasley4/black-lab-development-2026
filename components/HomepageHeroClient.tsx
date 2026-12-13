@@ -236,20 +236,20 @@ const HomepageHeroClient = () => {
                 className="inline-flex items-center gap-2 mb-5 rounded-full border border-volt-500/40 bg-volt-500/10 px-4 py-1.5 text-[11px] md:text-xs tracking-[0.2em] uppercase text-neutral-300 font-semibold"
               >
                 <span className="inline-flex h-2 w-2 rounded-full bg-volt-500" />
-One developer<span className="hidden sm:inline"> · Zero handoffs · Actually replies to email</span>
+Web developer<span className="hidden sm:inline"> · Zero handoffs · Suspiciously responsive</span>
               </motion.span>
 
               <h1 className="text-[2.15rem] sm:text-5xl md:text-6xl lg:text-[3.4rem] xl:text-[3.75rem] font-bold leading-[1.04] tracking-tight mb-6 text-white">
                 <span className="block overflow-hidden pb-1">
                   <motion.span className="block" variants={maskLine(0.12)}>
-                    Custom Web Design
+                    I Build Websites.
                   </motion.span>
                 </span>
                 <span className="block overflow-hidden pb-2">
                   <motion.span className="block" variants={maskLine(0.26)}>
                     <span className="text-neutral-400">
-                      Without the<br />
-                      Runaround.
+                      I Also Answer<br />
+                      My Email.
                     </span>
                   </motion.span>
                 </span>
@@ -259,10 +259,10 @@ One developer<span className="hidden sm:inline"> · Zero handoffs · Actually re
                 variants={fadeIn(0.5)}
                 className="text-lg md:text-xl text-[#24344b] leading-relaxed max-w-xl mx-auto lg:mx-0 mb-9"
               >
-                For small businesses tired of being ghosted, and agencies that
-                need a developer who ships. You get the senior engineer building
-                your site — not a sales rep, a PM, and a junior dev learning on
-                your dime.
+                In this industry, that&apos;s apparently a rare combination. Custom
+                web design and development for small businesses and agencies,
+                straight from the senior developer doing the work — no sales rep,
+                no PM, no junior dev learning on your dime.
               </motion.p>
 
               <motion.div
@@ -290,7 +290,7 @@ One developer<span className="hidden sm:inline"> · Zero handoffs · Actually re
                 variants={fadeIn(0.9, 0)}
                 className="mt-6 text-xs text-neutral-400 tracking-wide"
               >
-                Cincinnati-based · Working nationwide · Returns phone calls, which is apparently rare
+                Cincinnati-based · Working nationwide · &ldquo;It works on my machine&rdquo; is not a launch plan
               </motion.p>
             </div>
 
