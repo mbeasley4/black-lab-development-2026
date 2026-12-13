@@ -28,7 +28,7 @@ export default function CallToAction() {
                     </h2>
 
                     <p className="text-lg text-neutral-300 max-w-2xl mx-auto mt-6 mb-12 leading-relaxed">
-                        Schedule a discovery call. I&apos;ll talk through what&apos;s limiting your site and what it would take to fix it — no commitment required.
+                        Tell me about your site. I&apos;ll talk through what&apos;s limiting it and what it would take to fix it — no commitment required.
                     </p>
 
                     {/* CTA Buttons */}
@@ -38,7 +38,7 @@ export default function CallToAction() {
                             className="btn btn-primary group relative w-full sm:w-auto"
                         >
                             <span className="relative z-10 flex items-center gap-2">
-                                Schedule a Discovery Call
+                                Let&apos;s Talk
                                 <svg className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                                 </svg>

@@ -329,7 +329,7 @@ export default function AboutPage() {
                   href="/contact"
                   className="btn btn-primary flex-1"
                 >
-                  Schedule a Call →
+                  Let&apos;s Talk →
                 </Link>
                 <a
                   href="https://www.linkedin.com/in/michaelkbeasley/"

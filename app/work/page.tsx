@@ -158,7 +158,7 @@ export default function CaseStudiesPage() {
             href="/contact"
             className="btn btn-primary whitespace-nowrap"
           >
-            Schedule a Call
+            Let&apos;s Talk
           </Link>
           <a
             href="#portfolio"

@@ -43,7 +43,7 @@ export default function Footer() {
                         <li><Link href="/work" className="hover:text-neutral-200">Work</Link></li>
                         <li><Link href="/articles" className="hover:text-neutral-200">SEO & Insights</Link></li>
                         <li><Link href="/about" className="hover:text-neutral-200">About</Link></li>
-                        <li><Link href="/contact" className="hover:text-neutral-200">Schedule a Call</Link></li>
+                        <li><Link href="/contact" className="hover:text-neutral-200">Let&apos;s Talk</Link></li>
                     </ul>
                 </div>
 

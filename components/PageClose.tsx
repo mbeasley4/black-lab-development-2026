@@ -21,7 +21,7 @@ export default function PageClose({
   secondaryHref,
   secondaryLabel,
   primaryHref = "/contact",
-  primaryLabel = "Schedule a Call",
+  primaryLabel = "Let's Talk",
   reviewLink = true,
 }: PageCloseProps) {
   return (

@@ -8,19 +8,19 @@ import { DEFAULT_OG_IMAGE } from "@/app/lib/og";
 export const metadata: Metadata = {
   title: "Contact a Cincinnati Web Developer",
   description:
-    "Talk to a senior web developer in Cincinnati about a new website, a redesign or an agency partnership. Schedule a call with Black Lab Development.",
+    "Talk to a senior web developer in Cincinnati about a new website, a redesign or an agency partnership. Get in touch with Black Lab Development.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact a Cincinnati Web Developer | Black Lab Dev",
     description:
-      "Talk to a senior web developer in Cincinnati about a new website, a redesign or an agency partnership. Schedule a call with Black Lab Development.",
+      "Talk to a senior web developer in Cincinnati about a new website, a redesign or an agency partnership. Get in touch with Black Lab Development.",
     url: "/contact",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     title: "Contact a Cincinnati Web Developer | Black Lab Dev",
     description:
-      "Talk to a senior web developer in Cincinnati about a new website, a redesign or an agency partnership. Schedule a call with Black Lab Development.",
+      "Talk to a senior web developer in Cincinnati about a new website, a redesign or an agency partnership. Get in touch with Black Lab Development.",
     images: [DEFAULT_OG_IMAGE.url],
   },
 };

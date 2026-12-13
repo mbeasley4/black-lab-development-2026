@@ -143,7 +143,7 @@ export default function Results() {
                         href="/contact"
                         className="btn btn-primary"
                     >
-                        Schedule a Discovery Call →
+                        Let&apos;s Talk →
                     </Link>
                 </div>
             </div>

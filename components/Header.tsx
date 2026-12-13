@@ -36,7 +36,7 @@ const megaPanelClass = (open: boolean) =>
 const ANNOUNCEMENT = {
     badge: "Now booking",
     message: "New website projects & agency partnerships",
-    linkLabel: "Schedule a call",
+    linkLabel: "Let's talk",
     href: "/contact",
 };
 const MEGAMENU_DELAY = 150; // ms — open/close grace period

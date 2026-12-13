@@ -25,9 +25,9 @@ test('"All articles" link navigates to articles', async ({ page }) => {
   await expect(page).toHaveURL(/\/articles/);
 });
 
-test('hero "Schedule a Call" CTA navigates to contact page', async ({ page }) => {
+test('hero "Let\'s Talk" CTA navigates to contact page', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('main').getByRole('link', { name: 'Schedule a Call' }).first().click();
+  await page.getByRole('main').getByRole('link', { name: "Let's Talk" }).first().click();
   await expect(page).toHaveURL(/\/contact/);
 });
 
@@ -188,7 +188,7 @@ test('footer contains nav links and contact info', async ({ page }) => {
   await page.goto('/');
   const footer = page.locator('footer');
   await expect(footer.getByRole('link', { name: 'Work', exact: true })).toBeVisible();
-  await expect(footer.getByRole('link', { name: 'Schedule a Call' })).toBeVisible();
+  await expect(footer.getByRole('link', { name: "Let's Talk" })).toBeVisible();
   await expect(footer).toContainText('513');
 });
 
