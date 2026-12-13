@@ -248,8 +248,8 @@ Web developer<span className="hidden sm:inline"> · Zero handoffs · Suspiciousl
                 <span className="block overflow-hidden pb-2">
                   <motion.span className="block" variants={maskLine(0.26)}>
                     <span className="text-neutral-400">
-                      I Also Answer<br />
-                      My Email.
+                      They Work.<br />
+                      I Call You Back.
                     </span>
                   </motion.span>
                 </span>
@@ -259,7 +259,7 @@ Web developer<span className="hidden sm:inline"> · Zero handoffs · Suspiciousl
                 variants={fadeIn(0.5)}
                 className="text-lg md:text-xl text-[#24344b] leading-relaxed max-w-xl mx-auto lg:mx-0 mb-9"
               >
-                In this industry, that&apos;s apparently a rare combination. Custom
+                In this industry, that&apos;s apparently a rare hat trick. Custom
                 web design and development for small businesses and agencies,
                 straight from the senior developer doing the work — no sales rep,
                 no PM, no junior dev learning on your dime.
