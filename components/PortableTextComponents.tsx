@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { PortableTextComponents } from "next-sanity";
 import OrganizationalVisibilityDiagram from "./OrganizationalVisibilityDiagram";
+import { urlFor } from "@/sanity/lib/image";
 
 type TableValue = {
     rows?: { cells?: string[] }[];
@@ -70,6 +72,54 @@ function PortableTextDiagram({ value }: { value: { diagram?: string; alt?: strin
     return null;
 }
 
+type ImageValue = {
+    asset?: { _ref?: string };
+    alt?: string;
+};
+
+/** A photo inside an article, shown whole at its own shape. */
+function PortableTextImage({ value }: { value: ImageValue }) {
+    const ref = value?.asset?._ref;
+    if (!ref) return null;
+    // Sanity asset refs end in "-<width>x<height>-<format>"
+    const [, w, h] = ref.match(/-(\d+)x(\d+)-/) ?? ["", "1600", "1067"];
+    const width = Number(w);
+    const height = Number(h);
+    const portrait = height > width;
+
+    // Framed like the article hero. A portrait sits beside the text on wider
+    // screens instead of filling the column with one very tall photo.
+    const frame = "overflow-hidden rounded-2xl ring-4 ring-volt-500 shadow-[0_24px_60px_-28px_rgba(15,33,56,0.55)]";
+
+    return (
+        <figure
+            className={`not-prose ${frame} ${
+                portrait
+                    ? "mx-auto my-10 max-w-xs md:float-right md:mb-6 md:ml-10 md:mr-1 md:mt-2 md:w-80 md:max-w-none"
+                    : "clear-both my-12"
+            }`}
+        >
+            <Image
+                src={urlFor(value).width(Math.min(width, 1800)).url()}
+                alt={value.alt ?? ""}
+                width={width}
+                height={height}
+                sizes={portrait ? "320px" : "(min-width: 960px) 850px, 100vw"}
+                className="m-0! block h-auto w-full rounded-none!"
+            />
+        </figure>
+    );
+}
+
+function PortableTextCodeBlock({ value }: { value: { code?: string; language?: string } }) {
+    if (!value?.code) return null;
+    return (
+        <pre className="my-8">
+            <code className={value.language ? `language-${value.language}` : undefined}>{value.code}</code>
+        </pre>
+    );
+}
+
 const SITE_HOSTS = new Set(["blacklabdev.com", "www.blacklabdev.com"]);
 
 /**
@@ -116,6 +166,8 @@ export const portableTextComponents: PortableTextComponents = {
     types: {
         table: PortableTextTable,
         diagram: PortableTextDiagram,
+        image: PortableTextImage,
+        codeBlock: PortableTextCodeBlock,
     },
     marks: {
         link: PortableTextLink,

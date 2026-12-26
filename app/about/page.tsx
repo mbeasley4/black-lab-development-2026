@@ -371,6 +371,18 @@ export default function AboutPage() {
                   up. I&apos;ve done that embedded with in-house teams, behind agencies, and as the only
                   engineer on the job.
                 </p>
+                <p>
+                  <strong className="font-semibold text-white">Why Black Lab?</strong> The name comes from
+                  Dixie, a brilliant, rowdy black Lab from next door who was let go from a farm and wanted
+                  for stuffed animal theft in two households. With a chance, some boundaries, and a clear
+                  direction, she turned out to be amazing.{" "}
+                  <Link
+                    href="/articles/why-black-lab"
+                    className="font-semibold text-white underline decoration-volt-500 decoration-2 underline-offset-4 hover:decoration-current"
+                  >
+                    Read her story <span aria-hidden="true">→</span>
+                  </Link>
+                </p>
               </div>
 
               <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
