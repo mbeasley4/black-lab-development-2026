@@ -87,15 +87,25 @@ function PortableTextImage({ value }: { value: ImageValue }) {
     const height = Number(h);
     const portrait = height > width;
 
+    // Framed like the article hero. A portrait sits beside the text on wider
+    // screens instead of filling the column with one very tall photo.
+    const frame = "overflow-hidden rounded-2xl ring-4 ring-volt-500 shadow-[0_24px_60px_-28px_rgba(15,33,56,0.55)]";
+
     return (
-        <figure className={`not-prose my-10 ${portrait ? "mx-auto max-w-md" : ""}`}>
+        <figure
+            className={`not-prose ${frame} ${
+                portrait
+                    ? "mx-auto my-10 max-w-xs md:float-right md:mb-6 md:ml-10 md:mr-1 md:mt-2 md:w-80 md:max-w-none"
+                    : "clear-both my-12"
+            }`}
+        >
             <Image
                 src={urlFor(value).width(Math.min(width, 1800)).url()}
                 alt={value.alt ?? ""}
                 width={width}
                 height={height}
-                sizes={portrait ? "(min-width: 640px) 448px, 100vw" : "(min-width: 960px) 850px, 100vw"}
-                className="h-auto w-full rounded-2xl"
+                sizes={portrait ? "320px" : "(min-width: 960px) 850px, 100vw"}
+                className="m-0! block h-auto w-full rounded-none!"
             />
         </figure>
     );

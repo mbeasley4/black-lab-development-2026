@@ -238,6 +238,15 @@ export default async function ArticlePage({
     // Sanity asset refs end in "-<width>x<height>-<format>"
     const [, heroWidth, heroHeight] =
         article.mainImage?.asset?._ref?.match(/-(\d+)x(\d+)-/) ?? ["", "16", "9"];
+    // Photos taller than 3:2 (portraits, squares) are cropped to 3:2 around the
+    // image's hotspot, so every article hero is about the same height.
+    const heroIsTall = Number(heroHeight) / Number(heroWidth) > 2 / 3;
+    const heroSrc = !article.mainImage
+        ? ""
+        : heroIsTall
+            ? urlFor(article.mainImage).width(1920).height(1280).fit("crop").url()
+            : urlFor(article.mainImage).width(1920).url();
+    const heroAspect = heroIsTall ? "3 / 2" : `${heroWidth} / ${heroHeight}`;
 
     return (
         <main className="bg-black text-white">
@@ -245,18 +254,18 @@ export default async function ArticlePage({
             <ReadingProgressBar />
 
             {/* ================= HERO =================
-                The whole image shows at its own aspect ratio beside the title,
-                so nothing in it (faces, text) is cropped or covered. */}
+                A landscape image shows whole, at its own aspect ratio, beside
+                the title. Taller images are cropped to 3:2 around their hotspot. */}
             {article.mainImage && (
                 <section className="hero-split watermark watermark-left watermark-light">
                     <div className="hero-split-body hero-split-body--framed">
                         <div className="mx-auto grid w-full max-w-375 grid-cols-1 items-center gap-8 px-6 sm:px-10 md:px-14 lg:grid-cols-2 lg:gap-12 lg:px-20">
                             <div
                                 className="relative order-first w-full overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.6)] ring-4 ring-volt-500 lg:order-last"
-                                style={{ aspectRatio: `${heroWidth} / ${heroHeight}` }}
+                                style={{ aspectRatio: heroAspect }}
                             >
                                 <HeroImage
-                                    src={urlFor(article.mainImage).width(1920).url()}
+                                    src={heroSrc}
                                     alt={article.mainImage.alt ?? article.title}
                                     sizes="(min-width: 1024px) 50vw, 100vw"
                                 />
