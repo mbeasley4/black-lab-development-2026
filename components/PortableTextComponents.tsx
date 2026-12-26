@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { PortableTextComponents } from "next-sanity";
 import OrganizationalVisibilityDiagram from "./OrganizationalVisibilityDiagram";
+import { urlFor } from "@/sanity/lib/image";
 
 type TableValue = {
     rows?: { cells?: string[] }[];
@@ -70,6 +72,44 @@ function PortableTextDiagram({ value }: { value: { diagram?: string; alt?: strin
     return null;
 }
 
+type ImageValue = {
+    asset?: { _ref?: string };
+    alt?: string;
+};
+
+/** A photo inside an article, shown whole at its own shape. */
+function PortableTextImage({ value }: { value: ImageValue }) {
+    const ref = value?.asset?._ref;
+    if (!ref) return null;
+    // Sanity asset refs end in "-<width>x<height>-<format>"
+    const [, w, h] = ref.match(/-(\d+)x(\d+)-/) ?? ["", "1600", "1067"];
+    const width = Number(w);
+    const height = Number(h);
+    const portrait = height > width;
+
+    return (
+        <figure className={`not-prose my-10 ${portrait ? "mx-auto max-w-md" : ""}`}>
+            <Image
+                src={urlFor(value).width(Math.min(width, 1800)).url()}
+                alt={value.alt ?? ""}
+                width={width}
+                height={height}
+                sizes={portrait ? "(min-width: 640px) 448px, 100vw" : "(min-width: 960px) 850px, 100vw"}
+                className="h-auto w-full rounded-2xl"
+            />
+        </figure>
+    );
+}
+
+function PortableTextCodeBlock({ value }: { value: { code?: string; language?: string } }) {
+    if (!value?.code) return null;
+    return (
+        <pre className="my-8">
+            <code className={value.language ? `language-${value.language}` : undefined}>{value.code}</code>
+        </pre>
+    );
+}
+
 const SITE_HOSTS = new Set(["blacklabdev.com", "www.blacklabdev.com"]);
 
 /**
@@ -116,6 +156,8 @@ export const portableTextComponents: PortableTextComponents = {
     types: {
         table: PortableTextTable,
         diagram: PortableTextDiagram,
+        image: PortableTextImage,
+        codeBlock: PortableTextCodeBlock,
     },
     marks: {
         link: PortableTextLink,
