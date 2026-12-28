@@ -11,7 +11,6 @@ export const localBusinessSchema = {
   image: "https://blacklabdev.com/images/homepage-hero-bg.png",
   description:
     "Independent web development and technical SEO practice run by senior web developer Michael Beasley, serving Cincinnati, OH and clients nationwide. Builds professional websites directly for small-to-medium businesses, and partners with agencies and strategy firms as a white-label web development and SEO execution partner.",
-  telephone: "+15135204362",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Cincinnati",
@@ -56,7 +55,7 @@ export const localBusinessSchema = {
   ],
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: "+15135204362",
+    url: "https://blacklabdev.com/contact",
     contactType: "sales",
     availableLanguage: "en",
   },

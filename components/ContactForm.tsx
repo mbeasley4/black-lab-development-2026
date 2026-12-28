@@ -191,11 +191,7 @@ export default function ContactForm({ defaultType = "project" }: { defaultType?:
                 <p className="text-red-400 text-sm" role="alert">
                     {errorMessage ?? (
                         <>
-                            Your message couldn&apos;t be sent. Please try again, or call{" "}
-                            <a href="tel:+15135204362" className="underline">
-                                (513) 520-4362
-                            </a>
-                            .
+                            Your message couldn&apos;t be sent. Please try again in a few minutes.
                         </>
                     )}
                 </p>

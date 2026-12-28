@@ -33,7 +33,6 @@ const localBusinessSchema = {
   "@id": "https://blacklabdev.com/#business",
   name: "Black Lab Development",
   url: "https://blacklabdev.com",
-  telephone: "+15135204362",
   email: "mbeasley4@gmail.com",
   description:
     "Cincinnati-based independent web development practice specializing in small business websites. Custom Next.js, WordPress, and headless CMS development for Ohio and Tri-State companies.",
@@ -227,7 +226,6 @@ export default function CincinnatiWebDeveloperPage() {
                 {[
                   { label: "Experience", value: "15+ years" },
                   { label: "Location", value: "Cincinnati, OH 45202" },
-                  { label: "Phone", value: "(513) 520-4362" },
                   { label: "Specialties", value: "Small business · WordPress · Next.js · SEO" },
                   { label: "Service area", value: "Cincinnati Metro · Tri-State · Nationwide" },
                 ].map((item) => (

@@ -70,20 +70,6 @@ export default function Footer() {
                         Interested in working together?
                     </p>
 
-                    {/* Mobile: Click-to-call */}
-                    <a
-                        href="tel:+15135204362"
-                        className="block md:hidden text-sm text-neutral-200 hover:text-white transition"
-                        aria-label="Call Black Lab Development"
-                    >
-                        513.520.4362
-                    </a>
-
-                    {/* Desktop: Text only (no rogue clicks) */}
-                    <span className="hidden md:block text-sm text-neutral-300 select-text">
-                        513.520.4362
-                    </span>
-
                     <p className="text-sm text-neutral-500 mt-1">Cincinnati, OH</p>
 
                     <Link

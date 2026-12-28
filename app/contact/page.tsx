@@ -30,7 +30,6 @@ const localBusinessSchema = {
   "@type": "ProfessionalService",
   name: "Black Lab Development",
   url: "https://blacklabdev.com",
-  telephone: "+15135204362",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Cincinnati",
@@ -39,7 +38,7 @@ const localBusinessSchema = {
   },
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: "+15135204362",
+    url: "https://blacklabdev.com/contact",
     contactType: "sales",
     availableLanguage: "en",
   },

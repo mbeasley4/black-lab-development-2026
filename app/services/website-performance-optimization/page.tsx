@@ -52,7 +52,6 @@ const serviceSchema = {
     "@id": "https://blacklabdev.com/#business",
     name: "Black Lab Development",
     url: "https://blacklabdev.com",
-    telephone: "+15135204362",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Cincinnati",
