@@ -1,4 +1,4 @@
-import Script from "next/script";
+import GtmLoader from "@/components/GtmLoader";
 import { CONSENT_STORAGE_KEY } from "@/lib/consent";
 import { getNonce } from "@/lib/nonce";
 
@@ -8,8 +8,8 @@ const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
  * Consent Mode v2 bootstrap — synchronous inline head script.
  *
  * Must run BEFORE the GTM container so that consent defaults are in the
- * dataLayer when GTM evaluates them. `next/script` (afterInteractive) is too
- * late; a plain inline <script> in <head> executes in document order.
+ * dataLayer when GTM evaluates them. The container itself only loads after
+ * analytics consent (see GtmLoader.tsx).
  *
  * Also replays the stored per-category preferences for returning visitors
  * (analytics vs. marketing), so their consent is honoured before GTM fires.
@@ -55,35 +55,15 @@ export async function ConsentModeBootstrap() {
   );
 }
 
-/** No-ops when NEXT_PUBLIC_GTM_ID is unset — safe to include unconditionally. */
+/**
+ * Renders nothing until the visitor accepts analytics cookies; GtmLoader then
+ * injects the container. There is deliberately no <noscript> iframe: it would
+ * contact Google for visitors who have no way to give consent.
+ *
+ * No-ops when NEXT_PUBLIC_GTM_ID is unset — safe to include unconditionally.
+ */
 export async function GoogleTagManager() {
   if (!GTM_ID) return null;
   const nonce = await getNonce();
-  return (
-    <>
-      <Script
-        id="gtm-init"
-        strategy="afterInteractive"
-        nonce={nonce}
-        dangerouslySetInnerHTML={{
-          __html:
-            "(function(w,l){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});})(window,'dataLayer');",
-        }}
-      />
-      <Script
-        id="gtm-src"
-        strategy="afterInteractive"
-        nonce={nonce}
-        src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
-      />
-      <noscript>
-        <iframe
-          src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-          height="0"
-          width="0"
-          style={{ display: "none", visibility: "hidden" }}
-        />
-      </noscript>
-    </>
-  );
+  return <GtmLoader gtmId={GTM_ID} nonce={nonce} />;
 }
