@@ -43,6 +43,11 @@ export function proxy(request: NextRequest) {
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
+  // Next.js reads the nonce for its own inline scripts (the RSC payload,
+  // bootstrap) from the CSP on the *request* headers. Setting it only on the
+  // response leaves those scripts without a nonce, so the browser blocks them
+  // and the page never hydrates.
+  requestHeaders.set("Content-Security-Policy", csp);
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set("Content-Security-Policy", csp);
