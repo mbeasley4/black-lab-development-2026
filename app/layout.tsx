@@ -78,7 +78,7 @@ export default function RootLayout({
         <JsonLd data={localBusinessSchema} />
       </head>
       <body className={`${inter.variable} ${spaceGrotesk.variable} bg-surface text-[#24344b] antialiased`}>
-        {/* GTM container + noscript fallback */}
+        {/* GTM container — injected only after analytics consent */}
         <GoogleTagManager />
         <AptabaseClientProvider>
           <NavigationProgress />

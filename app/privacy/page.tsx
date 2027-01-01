@@ -162,9 +162,9 @@ export default function PrivacyPolicyPage() {
         </p>
         <ul>
           <li>
-            <strong>Google Tag Manager / Google Analytics</strong> — loads on the Site to manage tags
-            and, if you've granted analytics or advertising consent, measure traffic and ad
-            performance. Governed by Google's{" "}
+            <strong>Google Tag Manager / Google Analytics</strong> — loads only after you accept
+            analytics cookies, and then measures traffic and, if you've also granted advertising
+            consent, ad performance. Governed by Google's{" "}
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
               privacy policy
             </a>
